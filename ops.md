@@ -55,9 +55,13 @@ doubt commit it to a branch, which is cheap and reversible.
 wedged: a hung tick never returns to idle, so its own cron cannot fire and no
 `fleet stop` reaches it. `scripts/fleet-deadman.py`, run by the owner's crontab
 every five minutes, reads the mtime of `.fleet/tick` and alerts when it goes
-stale by **50 minutes** while the pump is latched, a Claude process is alive and
-the budget would let the fleet run; it also catches a logout that takes every
-window down. **It alerts and never acts**: after a stall alert the owner stops the
+stale by **50 minutes** while the pump is latched, the listener is armed, a Claude
+process old enough to be the listener is alive and the budget would let the fleet
+run; it also catches a logout that takes every window down. **A fleet you stopped
+stays quiet**: `/fleet stop` in the listener's window disarms it, and an unarmed
+listener is a fleet nobody meant to run, even with the latch left behind; a window
+opened after the last tick is not the listener; and one stale tick is one alert,
+however often VS Code closes and reopens over it. **It alerts and never acts**: after a stall alert the owner stops the
 fleet. The `/fleet-watch` window, which also deleted the pump latch, was retired
 on 2026-11-23: the dead man covered its stall, it had not been armed since
 2026-10-29, and its unlatch once stopped a healthy fleet on a false alarm.
