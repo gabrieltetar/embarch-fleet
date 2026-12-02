@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 09:24 — outpost/030 host-only-build-id-test-runs-in-ci-and-toolchain-free
+
+**Decided:** nothing suite-wide, no new decision. **This unit:** last of the four the 05:09 leg landed and never folded. `tests/build_id_compose.cmake` (`cmake -P`, no Zephyr, `west` or SDK) now runs in `host-tests.yml` as its own job and in `tests/run-all.sh` above the `WEST` guard, so a toolchain-free run exercises three host legs plus the cross-decoder before it stops at the guard; the README covers it and `overflow_block`, and `open.md` names the three legs CI runs. The worker filed `tasks/outpost/031-compact-outpost.md` (`open.md` at 3,989 of 5,120 B, in reserve; `In flux: no`, due 2026-12-10). **Filed:** EMB-643 (Fleet Ready, from the reviewer's note), because `suite/decisions/tooling.md` decision 2 and outpost `testing.md` decision 22's title still count two host-only legs.
+**Merged:** `agent/outpost/030-host-only-build-id-test-runs-in-ci-and-toolchain-free` (code `67e6eaa`, ff on `embarch-outpost`; doc `17dae031`, both landed by the 05:09 leg). Gate on `main`, re-run by this leg: `tests/run-all.sh` with no `WEST` or `ZEPHYR_BASE` runs decoder unit OK, vocab check PASS, cross-decoder PASS (831 rows, 41 frames, siblings linked), build-ID composition PASS, then stops at the `WEST` guard as designed; `host-tests.yml` parses; `check-docs.py` 12/12; ownership green on both commits; client names clean; pushed content identical to the branches. The new CI job has not run on GitHub from here.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none. The four `west` legs stay uncovered by CI by `suite/decisions/tooling.md` decision 2, unchanged.
+**Budget:** PROCEED at leg start (5-hour 10%, weekly 1%, wave 6; normal caps).
+**Least sure about:** the CI job itself: I checked the YAML parses and the same `cmake -P` passes locally, but I cannot see whether `ubuntu-latest`'s cmake runs it the same way until a push to `embarch-outpost` triggers the workflow.
+
+---
+
 ## 2026-12-02 09:23 — ui/135 spec-no-polling-invariant-matches-app-js
 
 **Decided:** fix forward rather than revert on the reviewer's finding (EMB-642, Fleet Ready), because the text a revert would restore was the false claim this unit fixed; no new numbered decision. **Also:** the 05:09 leg never ran `filed` for the three issues it split, so EMB-638, EMB-636 and EMB-615 were still in Fleet Ready, and once `study-designer/103` retired EMB-638's task read "unsplit", which would have sent the next leg to split finished work again. I ran `filed` for all three with their task paths; `finish` moved EMB-638 to Done, and the other two follow their folds. **This unit:** third of the four the 05:09 leg landed and never folded. `embarch-ui/spec.md`'s no-polling invariant now names `app.js`'s one `setInterval`, the operator prompt's countdown, which redraws from `performance.now()` and fetches nothing.
