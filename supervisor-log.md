@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 10:17 — core/198 safe-off-line-cap-asserted-equal-to-the-write-cap
+
+**Decided:** nothing suite-wide, no new numbered decision. **This unit:** `embarch-core/src/exchange.rs` now carries `const _: () = assert!(MAX_WRITE_BYTES == embarch_topology::hardware::instrument::MAX_SAFE_OFF_LINE_LEN, ...)` directly under `MAX_WRITE_BYTES`, so changing either cap alone fails `cargo build` in Core. The worker checked it by setting Core's side to 4095 (E0080 on the assertion) and restored it; the commit message names the Core side. No spec change: Core's spec does not state the safe-off length limit.
+**Merged:** `agent/core/198-safe-off-line-cap-asserted-equal-to-the-write-cap` (code `92141e9`, ff on `embarch-core`; doc `f7bbd6dd`, cherry-picked from `f29b7601`). Gate on the merge result, re-run by this leg: `cargo build`, `test` (686 passed, none failed), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** skipped (fleet stop arrived before the merge; the leg is ending).
+**Hardware debts:** the native Windows build of `embarch-core` (`gate.md`), owner's to run; recorded in the task file.
+**Budget:** PROCEED at leg start (5-hour 48%, weekly 5%, wave 6; normal caps).
+**Least sure about:** nothing specific; a one-line compile-time assertion whose failure the worker reproduced.
+
+---
+
 ## 2026-12-02 10:15 — api/230 a-build-variant-added-mid-session-is-found
 
 **Decided:** nothing suite-wide, no new numbered decision. **One shared-crate change, read before merging:** `embarch-firmware-build`'s `ProjectConfig` gains `pub config_path: Option<PathBuf>` (`#[serde(skip)]`, set by `Config::load_from_path`), additive; a consumer building the type as a struct literal would need the field, and `embarch-ui` builds none. **I added one commit to the worker's branch** (`1da8d03`) dropping the two-line doc comment the worker put on that field, per the owner's no-comments rule; the rewritten `repo_config` doc comment in `session_desk.rs` is a pre-existing comment made true, so I left it. **This unit:** the MCP server read `embarch.toml` once at startup, and `session_desk::repo_config` cached a desk repo's config forever. New `src/fresh_config.rs` re-parses a config file when its mtime or size changes and re-applies the worktree rebase (decision 106); `EmbarchApi::project()` uses it for the server's own config and a desk repo's. `[core]`, `[dev_bench]` and `[publish]` are still read at startup. The unknown-variant refusal now reads `(configured in <path>: ...)`. Doc edits stay inside existing text: `interfaces/config.md`'s "hot-reload deliberately absent" line, `decisions/session-desk.md`'s "loaded once", `decisions/build.md` decision 106's "once at startup", and `interfaces/tools-build-flash.md`'s refusal note.
