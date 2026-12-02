@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 09:23 — ui/135 spec-no-polling-invariant-matches-app-js
+
+**Decided:** fix forward rather than revert on the reviewer's finding (EMB-642, Fleet Ready), because the text a revert would restore was the false claim this unit fixed; no new numbered decision. **Also:** the 05:09 leg never ran `filed` for the three issues it split, so EMB-638, EMB-636 and EMB-615 were still in Fleet Ready, and once `study-designer/103` retired EMB-638's task read "unsplit", which would have sent the next leg to split finished work again. I ran `filed` for all three with their task paths; `finish` moved EMB-638 to Done, and the other two follow their folds. **This unit:** third of the four the 05:09 leg landed and never folded. `embarch-ui/spec.md`'s no-polling invariant now names `app.js`'s one `setInterval`, the operator prompt's countdown, which redraws from `performance.now()` and fetches nothing.
+**Merged:** `agent/ui/135-spec-no-polling-invariant-matches-app-js` (doc only, `1f4829bf`, landed by the 05:09 leg; no code branch). Gate on `main`, re-run by this leg: `check-docs.py` 12/12; ownership green; pushed content identical to the branch.
+**Blocked:** nothing.
+**Reviewer:** 1 finding — EMB-642
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 10%, weekly 1%, wave 6; normal caps).
+**Least sure about:** the finding's third item. The new sentence "no client-side timer fetches from a server" is false at `embarch-ui` `bac57c7`: two debounces post a check (`app.js` analog check, `bench.js` bench check), and I confirmed `desk.js`'s Linear sign-in wait is a real `setTimeout` loop on `GET /linear/signin/<state>`. That loop is a client-side poll that decision 6 ("no client-side interval polling anywhere") does not exempt, so EMB-642 is a code question as much as a wording one.
+
+---
+
 ## 2026-12-02 09:21 — study-designer/103 open-divergence-bullet-cites-ui-decision-68
 
 **Decided:** nothing suite-wide, no new decision. **This unit:** second of the four units the 05:09 leg landed and never folded (see `topology/077`). `embarch-study-designer/open.md`'s one "Open" bullet no longer asks what to do with a protocol divergence: it cites `embarch-ui` decision 68 for the handling (decision 87 for the check) and keeps open only that no divergence has been seen end to end in a real repo. The worker kept the bullet rather than dropping the section.
