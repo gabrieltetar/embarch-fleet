@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 09:42 — outpost/031 compact-outpost
+
+**Decided:** nothing suite-wide, no new decision. **This unit:** paid the size debt `outpost/030` filed: `embarch-outpost/open.md` went from 3,989 to 3,800 B, out of reserve (due 2026-12-10, paid 8 days early). Four hunks of filler wording cut, each quoted in the commit message; the `host-tests.yml` bullet and its reference to suite decision 2 are byte-identical. **Compaction question:** the worker answered yes, `open.md` alone still tells someone what to work on: the record-size lever (19.7% loss, 9.92 B per record, layout-4 deferred), the unmeasured emit cost, the remote-Core manifest gap and the clock-backwards rule all survive, with pointers to the settled limits.
+**Merged:** `agent/outpost/031-compact-outpost` (doc only, `71a2099f`, cherry-picked from `77fd07f8`; no code branch). Gate on the merge result: `check-docs.py` 12/12; ownership green; `check-doc-size.py --pressure` no longer lists `embarch-outpost/open.md`.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 32%, weekly 3%, wave 6; normal caps).
+**Least sure about:** nothing specific; the reviewer counted four changed hunks against four quoted in the commit message, zero residue.
+
+---
+
 ## 2026-12-02 09:40 — topology/078 ci-builds-the-software-wire-feature-set
 
 **Decided:** nothing suite-wide, no new decision. **At leg start, at `4bf82b81`:** no claims, no leftover worktrees, nothing mid-merge; the last leg removed its own leg worktree, so I made a fresh one. The burndown latch's `until` (06:00) has passed, so this ran as a normal leg (PROCEED, normal 90% caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Refill was owed (one dispatchable task), so I split three Fleet Ready issues into `topology/078` (EMB-620), `study-designer/104` (EMB-630) and `ui/136` (EMB-642) at `f21acca9`, ran `filed` on each, and dispatched them with `outpost/031` as one wave of four; refill then read "not owed", so no open.md sweep. **This unit:** `embarch-topology`'s `test.yml` now tests and lints `--no-default-features --features software,wire`, the build `embarch-core-client`, `embarch-ui` and `embarch-umbrella` get, and the `Cargo.toml` GATE ITEM note says CI runs it. The worker removed the `cfg(feature = "hardware")` from the `SignalAmbiguous` re-export once by hand and the new clippy cell failed with E0432, then restored it.
