@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 09:19 — topology/077 readme-describes-all-four-features
+
+**Decided:** nothing suite-wide, no new decision. **At leg start, at `17dae031`:** the 05:09 leg claimed `topology/077`, `study-designer/103`, `ui/135` and `outpost/030`, dispatched them at 05:13, ticked all four `leg-reported` at 05:16, pushed every code and doc half to `origin/main` (doc `84ef0f6d`, `f79e4b51`, `1f4829bf`, `17dae031`), and stopped with no fold, no log entry and no `leg-end`; nothing ticked again until 09:11. Its leg worktree was clean at `17dae031`, so I reused it. I re-gated all four on `main` myself and spent this leg's four units on their folds; no new dispatch this leg. The burndown latch's `until` (06:00) has passed and the weekly window reset, so the gate is back to normal caps. Fleet Ready holds 35 issues plus 9 waiting on blockers; I split none, since this leg dispatches nothing. No size debt overdue. **This unit:** `embarch-topology/README.md` now describes all four features (`software`, `hardware`, `wire`, `bin`), with the `software,wire` dependency line and its test run; the spec already stated the three features, so the doc tree changed only its task file and fragment.
+**Merged:** `agent/topology/077-readme-describes-all-four-features` (code `0a6f0a2`, ff on `embarch-topology`; doc `84ef0f6d`, both landed by the 05:09 leg). Gate on `main`, re-run by this leg: `cargo build`, `test`, `clippy --all-targets -D warnings` green under the defaults, `--no-default-features --features software,wire` and `--no-default-features --features hardware`; `check-docs.py` 12/12; ownership green on both commits; client names clean; pushed content identical to the branches.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 10%, weekly 1%, wave 6; normal caps).
+**Least sure about:** why the 05:09 leg stopped between its last push and its first fold; nothing on disk says, and I read its pushes as complete only because every pushed tree matches its branch.
+
+---
+
 ## 2026-12-02 05:07 — umbrella/130 readme-names-embarch-core-as-a-build-sibling
 
 **Decided:** nothing suite-wide, no new decision. **This unit:** `embarch-umbrella/README.md`'s "Building" names four siblings, adding `embarch-core` because `embarch-api`'s `crates/embarch-core-client` path-depends on `embarch-core/crates/embarch-core-wire`; the "trap" paragraph covers `embarch-api` and `embarch-core` alike, and the layout line lists `<parent>/embarch-core`. `open.md` (in reserve, 567 B left) untouched. The worker ran no `cargo` for a README-only diff; I ran the full gate myself.
