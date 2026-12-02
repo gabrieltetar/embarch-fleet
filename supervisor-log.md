@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 10:19 — umbrella/131 doctor-reads-projectconfig-from-the-shared-build-crate
+
+**Decided:** nothing suite-wide, no new numbered decision. **This unit:** `embarch-umbrella` now path-depends on `../embarch-api/crates/embarch-firmware-build`, and `src/config.rs` re-exports `embarch_firmware_build::config::ProjectConfig`; the hand-copied `ProjectConfig` and `Discovery`, the `deny_unknown_fields` shadow drift test and the module header naming the nonexistent `tests/project_config_fixture.rs` are gone. A small local `Config { core, projects }` stays, because the real `Config::load_from_path` fails on the first bad field, checks `source_path` and resolves the token, which would break doctor's report-every-field behaviour; two free functions stand in for the upstream `resolved_artifact_path()`, which panics when `artifact_path` is unset. Decision 20's second amendment (`decisions/mirrors.md`) was rewritten in place, 1,513 B to 689 B, to say the copy is gone. `open.md` (in reserve) untouched.
+**Merged:** `agent/umbrella/131-doctor-reads-projectconfig-from-the-shared-build-crate` (code `e356692`, ff on `embarch-umbrella`; doc `50940452`, cherry-picked from `6371994f`). Gate on the merge result, re-run by this leg **against `embarch-api` at `1da8d03`** (the `api/230` landing, which added `ProjectConfig::config_path`): I pointed `.worktrees/embarch-umbrella/embarch-api` at the `api/230` worktree for the gate, confirmed with `cargo metadata` that the crate came from there, and pointed it back at the main checkout afterwards. `cargo build`, `test` (444 passed, none failed), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** skipped (fleet stop arrived before the merge; the leg is ending).
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 48%, weekly 5%, wave 6; normal caps).
+**Least sure about:** the owner's `embarch-api` checkout is at `aa3849e`, behind `api/230`, so a build of `embarch-umbrella` from the main checkouts uses the older crate until he pulls; both compile, but only the gate above ran the pair as it now stands on `origin/main`. Decision 20's older amendments still say the config half hand-mirrors, left as dated history.
+
+---
+
 ## 2026-12-02 10:17 — core/198 safe-off-line-cap-asserted-equal-to-the-write-cap
 
 **Decided:** nothing suite-wide, no new numbered decision. **This unit:** `embarch-core/src/exchange.rs` now carries `const _: () = assert!(MAX_WRITE_BYTES == embarch_topology::hardware::instrument::MAX_SAFE_OFF_LINE_LEN, ...)` directly under `MAX_WRITE_BYTES`, so changing either cap alone fails `cargo build` in Core. The worker checked it by setting Core's side to 4095 (E0080 on the assertion) and restored it; the commit message names the Core side. No spec change: Core's spec does not state the safe-off length limit.
