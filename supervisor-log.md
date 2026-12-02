@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 05:05 — topology/076 declared-link-messages-name-only-operations-that-exist
+
+**Decided:** nothing suite-wide, no new decision; decision 27 amended in place. **This unit:** fixes forward the reviewer's finding on `topology/075` (EMB-640). `NotFound`'s `DeclaredSerial` and `DeclaredInterface` arms now say to declare the current value with `embarch-api dev-bench-link --serial` / `--interface` (MCP `dev_bench_link`) or the UI's Topology tab, and that Core has no clear for either yet; the worker took that shape over naming the Core-stopped `set-dev-bench-link --clear-*`, so `topology/075`'s "no refused subcommand" test helper is unchanged. Their two tests assert the new text and no `--clear`. Decision 27's body says the clear flags exist only with Core stopped (decision 28); one line in `spec/storage-and-roles.md` reworded to match. **Filed:** EMB-641 (Backlog, `--from audit`), a Core-served clear for a declared link serial/interface (Core's link handler, then `embarch-api dev-bench-link` and its MCP tool), since nothing unsets either while Core runs.
+**Merged:** `agent/topology/076-declared-link-messages-name-only-operations-that-exist` (code `a7c4d89`, ff on `embarch-topology`; doc `ced046d9`, cherry-picked onto `64d79a3a`). Gate on the merge result: `cargo build`, `test`, `clippy --all-targets -D warnings` green under the defaults, `--no-default-features --features software,wire` and `--no-default-features --features hardware`; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED in burndown at dispatch (5-hour 64%, weekly 94%, a wave of 4).
+**Least sure about:** whether the message should name the Core-stopped clear at all. It does not, so an engineer who wants the probe's own serial back has no route from the message; I checked the flags decision 27 names still exist (`bin/main.rs` `SetDevBenchLink`, `enrollment::clear_link_port_serial`), and EMB-641 is the real fix.
+
+---
+
 ## 2026-12-02 05:02 — study-designer/102 readme-module-table-lists-every-module
 
 **Decided:** nothing suite-wide, no new decision. **At leg start, at `cdbd2158`:** no claims, no unit worktrees, no fragments to recover; the previous leg ended cleanly after `suite/058`. Fleet Ready held 40 issues plus 9 waiting on blockers; this leg split four short ones in four scopes (EMB-639, EMB-640, EMB-626, EMB-628 into `study-designer/102`, `topology/076`, `ui/134`, `umbrella/130`, at `f95d46f2`) and dispatched them as one wave, since the burndown deadline is 06:00 and the weekly reading was 93%. Refill not owed at wave 4 (four scopes); no source sweep. Bench tasks `api/059` and `dev-bench/038` held: burndown takes no bench work. No size debt overdue. **This unit:** `embarch-study-designer/README.md`'s Layout table gains the 14 missing modules, so all 37 in `src/` other than `lib.rs` have a row with their gating feature and decision (`hil_image` and `eap_repo` cite none, as their sources give none). The Features section and CI cells stay EMB-617's.
