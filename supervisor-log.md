@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 09:44 — ui/136 no-polling-invariant-allows-debounces-and-names-the-signin-wait
+
+**Decided:** nothing suite-wide, no new decision; decision 6 left as written. **This unit:** fixed forward the reviewer's finding on `ui/135` (EMB-642). `embarch-ui/spec.md`'s "Everything live reaches the browser as SSE" bullet now says no client-side interval polls a server for anything live (decision 6), that a `setTimeout` debounce before a user-triggered check is not polling (`app.js`'s analog check, `bench.js`'s bench check), and names `desk.js`'s 2 s Linear sign-in wait as the one exception in fact, not sanctioned by decision 6. **Filed:** EMB-644 (Fleet Ready, `embarch-ui`, bug) for that sign-in poll, with two ways out: an SSE or long-poll wait served by the binary, or a decision naming it as the exception. The worker and the reviewer each walked every timer in the three scripts at `embarch-ui` `bac57c7`; no other timer fetches.
+**Merged:** `agent/ui/136-no-polling-invariant-allows-debounces-and-names-the-signin-wait` (doc only, `6cbda111`, cherry-picked from `7799b2ec`; no code branch). Gate on the merge result: `check-docs.py` 12/12; ownership green.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 32%, weekly 3%, wave 6; normal caps).
+**Least sure about:** EMB-644's fix is a design choice, either code or a new numbered decision in `embarch-ui`, so whoever splits it should decide which before dispatching; the reviewer also noted decision 81's "bench.js's one timer" ignores a one-shot focus `setTimeout`, which is loose wording, not a finding.
+
+---
+
 ## 2026-12-02 09:43 — study-designer/104 ffi-findings-in-decisions-17-and-12-say-the-surface-is-retired
 
 **Decided:** nothing suite-wide, no new decision. **This unit:** `decisions/seals.md` decision 17 and `decisions/versioning.md` decision 12 no longer describe the FFI decode surface as live: each reads in the past tense and carries "retired 2026-11-10 ... (decision 7)", in the shape of decision 23's note, and decision 12 says dev-bench's build now reads `schema_version.rs`. Both were pinned with under 75 B left; the worker paid for the notes inside each decision (17 at 4,270 of 4,352 B, 12 at 4,325 of 4,352 B). Two clauses went: decision 17's "left as-is with the reason written at the call site" (no call site exists) and decision 12's "dev-bench is not a party to the host hop" (still true, now unstated).
