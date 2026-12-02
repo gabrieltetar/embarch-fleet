@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 09:40 — topology/078 ci-builds-the-software-wire-feature-set
+
+**Decided:** nothing suite-wide, no new decision. **At leg start, at `4bf82b81`:** no claims, no leftover worktrees, nothing mid-merge; the last leg removed its own leg worktree, so I made a fresh one. The burndown latch's `until` (06:00) has passed, so this ran as a normal leg (PROCEED, normal 90% caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Refill was owed (one dispatchable task), so I split three Fleet Ready issues into `topology/078` (EMB-620), `study-designer/104` (EMB-630) and `ui/136` (EMB-642) at `f21acca9`, ran `filed` on each, and dispatched them with `outpost/031` as one wave of four; refill then read "not owed", so no open.md sweep. **This unit:** `embarch-topology`'s `test.yml` now tests and lints `--no-default-features --features software,wire`, the build `embarch-core-client`, `embarch-ui` and `embarch-umbrella` get, and the `Cargo.toml` GATE ITEM note says CI runs it. The worker removed the `cfg(feature = "hardware")` from the `SignalAmbiguous` re-export once by hand and the new clippy cell failed with E0432, then restored it.
+**Merged:** `agent/topology/078-ci-builds-the-software-wire-feature-set` (code `49a3ed0`, ff on `embarch-topology`; doc `e780ba8e`, ff). Gate on the merge result, re-run by this leg: `cargo build`, `test`, `clippy --all-targets -D warnings` green under the defaults, `--no-default-features --features software,wire` and `--no-default-features --features hardware`; `check-docs.py` 12/12; ownership green on both branches; client names clean. The new CI cells have not run on GitHub from here.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 32%, weekly 3%, wave 6; normal caps); four dispatched, the leg's unit cap.
+**Least sure about:** whether GitHub's runner resolves the new cells the same way as here; the steps copy their neighbours' shape, but no workflow run has exercised them yet.
+
+---
+
 ## 2026-12-02 09:24 — outpost/030 host-only-build-id-test-runs-in-ci-and-toolchain-free
 
 **Decided:** nothing suite-wide, no new decision. **This unit:** last of the four the 05:09 leg landed and never folded. `tests/build_id_compose.cmake` (`cmake -P`, no Zephyr, `west` or SDK) now runs in `host-tests.yml` as its own job and in `tests/run-all.sh` above the `WEST` guard, so a toolchain-free run exercises three host legs plus the cross-decoder before it stops at the guard; the README covers it and `overflow_block`, and `open.md` names the three legs CI runs. The worker filed `tasks/outpost/031-compact-outpost.md` (`open.md` at 3,989 of 5,120 B, in reserve; `In flux: no`, due 2026-12-10). **Filed:** EMB-643 (Fleet Ready, from the reviewer's note), because `suite/decisions/tooling.md` decision 2 and outpost `testing.md` decision 22's title still count two host-only legs.
