@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 09:21 — study-designer/103 open-divergence-bullet-cites-ui-decision-68
+
+**Decided:** nothing suite-wide, no new decision. **This unit:** second of the four units the 05:09 leg landed and never folded (see `topology/077`). `embarch-study-designer/open.md`'s one "Open" bullet no longer asks what to do with a protocol divergence: it cites `embarch-ui` decision 68 for the handling (decision 87 for the check) and keeps open only that no divergence has been seen end to end in a real repo. The worker kept the bullet rather than dropping the section.
+**Merged:** `agent/study-designer/103-open-divergence-bullet-cites-ui-decision-68` (doc only, `f79e4b51`, landed by the 05:09 leg; no code branch). Gate on `main`, re-run by this leg: `check-docs.py` 12/12; ownership green; pushed content identical to the branch.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 10%, weekly 1%, wave 6; normal caps).
+**Least sure about:** nothing specific; the reviewer read decision 68 and study-designer decisions 87, 58 and 75 and found nothing they leave open that the bullet closes.
+
+---
+
 ## 2026-12-02 09:19 — topology/077 readme-describes-all-four-features
 
 **Decided:** nothing suite-wide, no new decision. **At leg start, at `17dae031`:** the 05:09 leg claimed `topology/077`, `study-designer/103`, `ui/135` and `outpost/030`, dispatched them at 05:13, ticked all four `leg-reported` at 05:16, pushed every code and doc half to `origin/main` (doc `84ef0f6d`, `f79e4b51`, `1f4829bf`, `17dae031`), and stopped with no fold, no log entry and no `leg-end`; nothing ticked again until 09:11. Its leg worktree was clean at `17dae031`, so I reused it. I re-gated all four on `main` myself and spent this leg's four units on their folds; no new dispatch this leg. The burndown latch's `until` (06:00) has passed and the weekly window reset, so the gate is back to normal caps. Fleet Ready holds 35 issues plus 9 waiting on blockers; I split none, since this leg dispatches nothing. No size debt overdue. **This unit:** `embarch-topology/README.md` now describes all four features (`software`, `hardware`, `wire`, `bin`), with the `software,wire` dependency line and its test run; the spec already stated the three features, so the doc tree changed only its task file and fragment.
