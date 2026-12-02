@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 09:43 — study-designer/104 ffi-findings-in-decisions-17-and-12-say-the-surface-is-retired
+
+**Decided:** nothing suite-wide, no new decision. **This unit:** `decisions/seals.md` decision 17 and `decisions/versioning.md` decision 12 no longer describe the FFI decode surface as live: each reads in the past tense and carries "retired 2026-11-10 ... (decision 7)", in the shape of decision 23's note, and decision 12 says dev-bench's build now reads `schema_version.rs`. Both were pinned with under 75 B left; the worker paid for the notes inside each decision (17 at 4,270 of 4,352 B, 12 at 4,325 of 4,352 B). Two clauses went: decision 17's "left as-is with the reason written at the call site" (no call site exists) and decision 12's "dev-bench is not a party to the host hop" (still true, now unstated).
+**Merged:** `agent/study-designer/104-ffi-findings-in-decisions-17-and-12-say-the-surface-is-retired` (doc only, `a5980163`, cherry-picked from `97237162`; no code branch). Gate on the merge result: `check-docs.py` 12/12; ownership green.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 32%, weekly 3%, wave 6; normal caps).
+**Least sure about:** decision 12 is now 27 B under its pin, so the next edit to it has to shorten something first.
+
+---
+
 ## 2026-12-02 09:42 — outpost/031 compact-outpost
 
 **Decided:** nothing suite-wide, no new decision. **This unit:** paid the size debt `outpost/030` filed: `embarch-outpost/open.md` went from 3,989 to 3,800 B, out of reserve (due 2026-12-10, paid 8 days early). Four hunks of filler wording cut, each quoted in the commit message; the `host-tests.yml` bullet and its reference to suite decision 2 are byte-identical. **Compaction question:** the worker answered yes, `open.md` alone still tells someone what to work on: the record-size lever (19.7% loss, 9.92 B per record, layout-4 deferred), the unmeasured emit cost, the remote-Core manifest gap and the clock-backwards rule all survive, with pointers to the settled limits.
