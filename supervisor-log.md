@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 05:06 — ui/134 readme-names-all-five-build-siblings
+
+**Decided:** nothing suite-wide, no new decision. **This unit:** `embarch-ui/README.md`'s "Running it" names five sibling repos with why each is needed — `embarch-desk` (direct, `crates/embarch-user-unit`) and `embarch-core` (transitive, `embarch-core-wire` through `embarch-core-client`) added, and `embarch-api` now named for both `embarch-core-client` and `embarch-firmware-build` — and the layout line lists six directories. The worker re-derived the set from the manifests; `embarch-doc/embarch-ui/` never restated the three-sibling list.
+**Merged:** `agent/ui/134-readme-names-all-five-build-siblings` (code `bac57c7`, ff on `embarch-ui`; doc `c71357d3`, cherry-picked onto `ced046d9`). Gate on the merge result: `cargo build --locked`, `test --locked` (370 passed), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED in burndown at dispatch (5-hour 64%, weekly 94%, a wave of 4).
+**Least sure about:** nothing specific; the reviewer walked the path-dependency closure (five siblings, none missing, none extra), and `.claude/leg.md`'s sibling-link table still lists three for `embarch-ui` where the worktree parent already links five, which is the owner's file to update.
+
+---
+
 ## 2026-12-02 05:05 — topology/076 declared-link-messages-name-only-operations-that-exist
 
 **Decided:** nothing suite-wide, no new decision; decision 27 amended in place. **This unit:** fixes forward the reviewer's finding on `topology/075` (EMB-640). `NotFound`'s `DeclaredSerial` and `DeclaredInterface` arms now say to declare the current value with `embarch-api dev-bench-link --serial` / `--interface` (MCP `dev_bench_link`) or the UI's Topology tab, and that Core has no clear for either yet; the worker took that shape over naming the Core-stopped `set-dev-bench-link --clear-*`, so `topology/075`'s "no refused subcommand" test helper is unchanged. Their two tests assert the new text and no `--clear`. Decision 27's body says the clear flags exist only with Core stopped (decision 28); one line in `spec/storage-and-roles.md` reworded to match. **Filed:** EMB-641 (Backlog, `--from audit`), a Core-served clear for a declared link serial/interface (Core's link handler, then `embarch-api dev-bench-link` and its MCP tool), since nothing unsets either while Core runs.
