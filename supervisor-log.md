@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 04:45 — suite/058 remove-cores-deprecated-halted-field-after-its-date
+
+**Decided:** ran the cross-repo removal announced at 00:11 (ts `1796195474.389819`), whose 30-minute window closed 00:41 with no reply. No new numbered decision: `embarch-core` decision 97 and `embarch-api` decision 83 are amended in place to say `halted` was removed 2026-12-02; decision 58's older-Core allowance stands (`found`, `left`, `halt_count` stay `Option`). **This unit:** the previous leg had made the code edits in both `058` worktrees and died before committing them; I re-read every hunk, re-gated them, and did the doc half. Core's `MemReadResponse` no longer has `halted` and its test asserts the key is absent. core-client drops the field (an older Core's `halted` is ignored on parse); `mem_read`'s text line comes from `found`: running gives "halted for N us and let run again", halted gives "already halted, left halted", and an answer with no `found` says Core did not say what state it found. The tool description loses its deprecation sentence. Doc rows dropped in `embarch-core/interfaces/hardware.md` and `embarch-api/interfaces/tools-build-flash.md`; decision 82's original "the words, `halted`, `halted_us`" stays as history under 83's amendment. Landed in order: Core, then api (whose client still parses either Core), then docs; `atlas/110` had already moved the atlas off the field.
+**Merged:** `agent/suite/058-remove-cores-deprecated-halted-field-after-its-date` (code `embarch-core` `721e586`, code `embarch-api` `aa3849e`, both ff; doc `2aaabcfb`). Gate on the merge result: `embarch-core` `cargo build`, `test` (677 passed), `clippy --all-targets -D warnings` green; `embarch-api` `--workspace` build, test and clippy green; `check-docs.py` 12/12; client names clean on both code trees.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** the native Windows build of Core. One `mem_read` against an enrolled running core, then one against a core halted by a debugger: the text line says "let run again" and "left halted" respectively, and the JSON carries no `halted` key. Unit tests only so far.
+**Budget:** PROCEED in burndown (5-hour 31%, weekly 90% at the last reading).
+**Least sure about:** the other direction of compatibility, which the reviewer pointed out: an `embarch-api` built before `aa3849e` required `halted: bool`, so it fails to parse a Core at `721e586`'s `mem-read` answer. That is the one-release window decision 97 announced, not something decision 58 covers, but it means a Core deploy carrying this should ship with an api at or after `aa3849e`.
+
+---
+
 ## 2026-12-02 04:41 — ui/133 the-saved-bench-delete-route-refuses-a-path-that-is-not-a-slug
 
 **Decided:** nothing suite-wide, no new decision. **This unit:** split from EMB-611 this leg. `DELETE /api/topology/profiles/{slug}` no longer slugifies its path: it goes through the `/api/bench` routes' own `path_slug` (now `pub(crate)`), so `Bench-A`, `bench a` and `../bench-a` answer `400` and delete nothing, and a slug deletes as before. The task said an existing test pinned the slug delete; the worker found none, so its new test covers both halves. `open/bench.md`'s bullet is gone; no spec or interface text described the route.
