@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 05:02 — study-designer/102 readme-module-table-lists-every-module
+
+**Decided:** nothing suite-wide, no new decision. **At leg start, at `cdbd2158`:** no claims, no unit worktrees, no fragments to recover; the previous leg ended cleanly after `suite/058`. Fleet Ready held 40 issues plus 9 waiting on blockers; this leg split four short ones in four scopes (EMB-639, EMB-640, EMB-626, EMB-628 into `study-designer/102`, `topology/076`, `ui/134`, `umbrella/130`, at `f95d46f2`) and dispatched them as one wave, since the burndown deadline is 06:00 and the weekly reading was 93%. Refill not owed at wave 4 (four scopes); no source sweep. Bench tasks `api/059` and `dev-bench/038` held: burndown takes no bench work. No size debt overdue. **This unit:** `embarch-study-designer/README.md`'s Layout table gains the 14 missing modules, so all 37 in `src/` other than `lib.rs` have a row with their gating feature and decision (`hil_image` and `eap_repo` cite none, as their sources give none). The Features section and CI cells stay EMB-617's.
+**Merged:** `agent/study-designer/102-readme-module-table-lists-every-module` (code `1c5708d`, ff on `embarch-study-designer`; doc `64d79a3a`, ff from `ec8a665f`). Gate on the merge result: `cargo build`, `test` (200 passed), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED in burndown at leg start (5-hour 58%, weekly 93%, wave 6, four units so a wave of 4); PROCEED at dispatch (5-hour 64%, weekly 94%).
+**Least sure about:** nothing specific to this unit; the reviewer checked every new row's feature gate against `src/lib.rs` and every decision number against the decisions.
+
+---
+
 ## 2026-12-02 04:45 — suite/058 remove-cores-deprecated-halted-field-after-its-date
 
 **Decided:** ran the cross-repo removal announced at 00:11 (ts `1796195474.389819`), whose 30-minute window closed 00:41 with no reply. No new numbered decision: `embarch-core` decision 97 and `embarch-api` decision 83 are amended in place to say `halted` was removed 2026-12-02; decision 58's older-Core allowance stands (`found`, `left`, `halt_count` stay `Option`). **This unit:** the previous leg had made the code edits in both `058` worktrees and died before committing them; I re-read every hunk, re-gated them, and did the doc half. Core's `MemReadResponse` no longer has `halted` and its test asserts the key is absent. core-client drops the field (an older Core's `halted` is ignored on parse); `mem_read`'s text line comes from `found`: running gives "halted for N us and let run again", halted gives "already halted, left halted", and an answer with no `found` says Core did not say what state it found. The tool description loses its deprecation sentence. Doc rows dropped in `embarch-core/interfaces/hardware.md` and `embarch-api/interfaces/tools-build-flash.md`; decision 82's original "the words, `halted`, `halted_us`" stays as history under 83's amendment. Landed in order: Core, then api (whose client still parses either Core), then docs; `atlas/110` had already moved the atlas off the field.
