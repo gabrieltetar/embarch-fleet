@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 10:07 — study-designer/105 ci-runs-the-hil-verdict-image-and-pdf-tests
+
+**Decided:** nothing suite-wide, no new numbered decision. **At leg start, at `f75c0d14`:** no claims, no unit worktrees, nothing mid-merge; fresh leg worktree. Budget PROCEED (normal caps; the burndown latch's 06:00 `until` had passed, so I treated it as a normal leg but kept burndown's two guardrails anyway: no bench, no new numbered decisions, said in every dispatch). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Queue held 0 dispatchable tasks, so I split four Fleet Ready issues at `83aab395` (EMB-625 to `core/198`, EMB-617 to `study-designer/105`, EMB-624 to `umbrella/131`, EMB-601 to `api/230`), ran `filed` on each, announced them, and dispatched one wave of four; refill then read "not owed" at `--wave 4`, so no open.md sweep. A graceful `/fleet stop` from the owner arrived while the wave ran (pump latch already deleted by the listener), so this leg lands its four, folds, and ends. **This unit:** `embarch-study-designer`'s `test.yml` now runs `cargo test --locked --no-default-features --features <f>` for `verdicts`, `hil-image`, `hil-test` and `pdf-text`, and a guard step fails the workflow when `Cargo.toml` declares a feature with no test cell (proved by hand with a dummy feature). `README.md` describes all eleven features; decision 64 (`decisions/ci.md`) was amended in place to "eleven cells", not renumbered.
+**Merged:** `agent/study-designer/105-ci-runs-the-hil-verdict-image-and-pdf-tests` (code `bd68bce`, ff on `embarch-study-designer`; doc `66f4ac8b`, ff). Gate on the merge result, re-run by this leg: `cargo build`, `test`, `clippy --all-targets -D warnings` green, plus `clippy --all-features`; `test.yml` parses; `check-docs.py` 12/12; ownership green on both branches; client names clean. The diff touches only `test.yml` and `README.md`, no Rust. The new CI cells and the guard have not run on GitHub from here.
+**Blocked:** nothing.
+**Reviewer:** skipped (fleet stop arrived before the merge; the leg is ending).
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 48%, weekly 5%, wave 6; normal caps); four dispatched, the leg's unit cap.
+**Least sure about:** the guard step's `$f\$` anchor inside a YAML block scalar: the worker ran the loop in a shell, not on a runner, so its first GitHub run is the real test.
+
+---
+
 ## 2026-12-02 09:44 — ui/136 no-polling-invariant-allows-debounces-and-names-the-signin-wait
 
 **Decided:** nothing suite-wide, no new decision; decision 6 left as written. **This unit:** fixed forward the reviewer's finding on `ui/135` (EMB-642). `embarch-ui/spec.md`'s "Everything live reaches the browser as SSE" bullet now says no client-side interval polls a server for anything live (decision 6), that a `setTimeout` debounce before a user-triggered check is not polling (`app.js`'s analog check, `bench.js`'s bench check), and names `desk.js`'s 2 s Linear sign-in wait as the one exception in fact, not sanctioned by decision 6. **Filed:** EMB-644 (Fleet Ready, `embarch-ui`, bug) for that sign-in poll, with two ways out: an SSE or long-poll wait served by the binary, or a decision naming it as the exception. The worker and the reviewer each walked every timer in the three scripts at `embarch-ui` `bac57c7`; no other timer fetches.
