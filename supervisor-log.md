@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 05:07 — umbrella/130 readme-names-embarch-core-as-a-build-sibling
+
+**Decided:** nothing suite-wide, no new decision. **This unit:** `embarch-umbrella/README.md`'s "Building" names four siblings, adding `embarch-core` because `embarch-api`'s `crates/embarch-core-client` path-depends on `embarch-core/crates/embarch-core-wire`; the "trap" paragraph covers `embarch-api` and `embarch-core` alike, and the layout line lists `<parent>/embarch-core`. `open.md` (in reserve, 567 B left) untouched. The worker ran no `cargo` for a README-only diff; I ran the full gate myself.
+**Merged:** `agent/umbrella/130-readme-names-embarch-core-as-a-build-sibling` (code `83abc93`, ff on `embarch-umbrella`; doc `a0e0f805`, cherry-picked onto `067dd112`). Gate on the merge result: `cargo build`, `test` (445 passed), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED in burndown at dispatch (5-hour 64%, weekly 94%, a wave of 4).
+**Least sure about:** nothing specific; the reviewer walked the closure (topology, study-designer, api, core: none missing, none extra).
+
+---
+
 ## 2026-12-02 05:06 — ui/134 readme-names-all-five-build-siblings
 
 **Decided:** nothing suite-wide, no new decision. **This unit:** `embarch-ui/README.md`'s "Running it" names five sibling repos with why each is needed — `embarch-desk` (direct, `crates/embarch-user-unit`) and `embarch-core` (transitive, `embarch-core-wire` through `embarch-core-client`) added, and `embarch-api` now named for both `embarch-core-client` and `embarch-firmware-build` — and the layout line lists six directories. The worker re-derived the set from the manifests; `embarch-doc/embarch-ui/` never restated the three-sibling list.
