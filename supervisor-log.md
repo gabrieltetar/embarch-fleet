@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-02 04:41 — ui/133 the-saved-bench-delete-route-refuses-a-path-that-is-not-a-slug
+
+**Decided:** nothing suite-wide, no new decision. **This unit:** split from EMB-611 this leg. `DELETE /api/topology/profiles/{slug}` no longer slugifies its path: it goes through the `/api/bench` routes' own `path_slug` (now `pub(crate)`), so `Bench-A`, `bench a` and `../bench-a` answer `400` and delete nothing, and a slug deletes as before. The task said an existing test pinned the slug delete; the worker found none, so its new test covers both halves. `open/bench.md`'s bullet is gone; no spec or interface text described the route.
+**Merged:** `agent/ui/133-the-saved-bench-delete-route-refuses-a-path-that-is-not-a-slug` (code `0d98045`, ff on `embarch-ui`; doc `555f514b`, cherry-picked onto `3a11f523`). Gate on the merge result: `cargo build`, `test` (362 passed), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED in burndown at dispatch (5-hour 31%, weekly 90%, wave 6, a wave of 2).
+**Least sure about:** nothing specific to this unit; the reviewer tied it to `saved-benches.md`'s "never slugified into another bench's name" and decision 49's lock and `409` still run after the new check.
+
+---
+
 ## 2026-12-02 04:40 — topology/075 core-served-errors-name-a-fix-that-works-while-core-runs
 
 **Decided:** fix forward rather than revert on the reviewer's finding (EMB-640, below), because the old text it would restore named commands that refuse while Core runs, which is the bug this unit fixed; EMB-640 is in Fleet Ready for the next leg. No new numbered decision. **This unit:** split from EMB-613 this leg. Every message built in `src/hardware/` (`NotEnrolled`, the two probe-not-enrolled contexts, `NotFound`'s zero-ports lead-in and its three excluding-rule arms, the ambiguous-detection `bail!`, the VCOM-guess warning) now names `embarch-api enroll-probe` / `dev-bench-link`, their MCP tools, the UI's Topology tab, or `embarch status`, instead of an `embarch-topology` subcommand that refuses while Core answers (decision 28). Decision 27's zero-ports paragraph and `open.md`'s `NotFound` bullet say `embarch status`. A test helper asserts no rendered message names a refused subcommand. The two probe-not-enrolled `with_context` strings in `validate.rs` are not rendered by a test (they need a failing enrollment lookup); the others are.
