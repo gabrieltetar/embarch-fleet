@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 15:01 — core/207 compact-core
+
+**Decided:** nothing suite-wide, no new numbered decision. **This unit:** `embarch-core/decisions/test-run-publish.md` went from 11,060 to 10,538 B, out of reserve; every cut is in decision 149, and 150 and 154 are untouched. 149's Measured block became one line pointing at the unit tests, the resumed-pair paragraph and the earlier-run-alone rationale are shorter, and every `Must not delete:` item survives (the refusal list, the companion entry, the earlier-run-alone `409`, 150's file routes). The worker's answer to the task's question: yes, the Measured block can shrink to a pointer. It did not read `spec.md`, so the compaction pass's human question is unanswered for `embarch-core`. **In the fold, by me, from the reviewer's note:** the worker's "all stated in the body" was overstated, and the one tested fact the body states nowhere, that the manifest verifies under a DSSE v1 check, is restored to the Measured line (it sits beside the surviving "Not run: a third-party DSSE verifier"); the other lost item, a publish before `report-data` refused, is 116's and 149 says it refuses as 116 does. The file is 10,587 B after that.
+**Merged:** `agent/core/207-compact-core` (no code commit; doc `44e15559`, cherry-picked from `b3575c23`). `check-docs.py` 12/12 on the merge result and again after the restore; ownership green on the doc branch.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none new; 149's Not run list (a real Test run's publish, a third-party DSSE verifier, the native Windows build) is unchanged.
+**Budget:** PROCEED at leg start (5-hour 40%, weekly 32%, wave 6).
+**Least sure about:** the worker committed with `git add -A` (the commit held only its two files) and its commit message's deleted-hunk quotes are partly paraphrased, which `DOC-COMPACTION-PASS.md` asks not to do; the reviewer counted the hunks against the diff and found one mislabelled, none lost.
+
+---
+
 ## 2026-12-03 15:01 — api/241 compact-api
 
 **Decided:** nothing suite-wide, no new numbered decision. **At leg start, at `4296d72e`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. The owner's own `.dev-worktrees/` were left alone. Budget PROCEED (5-hour 40%, weekly 32%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Fleet Ready empty; `finish` moved nothing. Refill owed spread-only (3 scopes against a wave of 6); the one source changed since 2026-12-03 14:27 was `embarch-umbrella/open.md`, whose change (`umbrella/136`) adds an owner hardware debt only, so the sweep filed nothing. Announced (`ts` `1796335058.467929`), claimed `api/241`, `core/207`, `doc/104` one commit each, dispatched one foreground wave of three (doc-only worktrees; no code repo change in any of them); all three reported. Wave 2 is `doc/105`; `core/212` is left for the next leg at the cap of four. **This unit:** `embarch-api/interfaces/studies.md` went from 11,110 to 10,967 B, out of reserve: the `study_measurements` row's test sentence is now "Tested against a mock Core only (`core_client_http.rs`)" and the `study_stream_load` `404` lost its explanatory clause. The `discard_study`/`study_log` paragraph (decisions 157 and 159) is untouched. The worker answered the task's question "no" from this file's rows and decisions 157 and 159, and did not read `spec.md`, so the compaction pass's human question is unanswered for `embarch-api`.
