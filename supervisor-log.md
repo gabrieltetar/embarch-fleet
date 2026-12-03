@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 15:45 — doc/106 hil-guide-container-sentence-reads-without-a-link
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `suite/hil-guide.md`'s "Every mode" sentence no longer links `agent-guide.md` §1.2, a relative link that was dead in what `embarch-api guide hil` prints to an adopter's agent (decision 108 ships the guide in the binary). It now ends: "in a container you cannot, and you have only what it mounts for you (your clone, the exchange and outbox, the agent token), never the person's token or home folder." The guide holds no link again. Filed by this leg from `api/246`'s worker and reviewer. **In the fold, by me:** the worker's `status.d` fragment applied verbatim (a `doc` worker cannot write `suite/`), and **`tasks/api/247` set `open`** (it was `blocked` on this unit). **From this push until `api/247` lands, `embarch-api`'s `tests/guide_cli.rs` is red wherever `embarch-doc` is a sibling**, every fleet worktree included: `api/247` is the next leg's first `api` unit, and it is a byte copy.
+**Merged:** `agent/doc/106-hil-guide-container-sentence-reads-without-a-link` (no code repo; doc `88025a90`, ff); the guide edit is in this fold commit. `check-docs.py` 12/12 on the merge result with the edit applied; ownership green on the doc branch.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none; the sentence restates `suite/agent-guide.md` §1.2, which is marked Unverified until the first container-topology run, already `embarch-umbrella`'s debt.
+**Budget:** PROCEED at leg start (5-hour 55%, weekly 33%, wave 6); PROCEED at dispatch (5-hour 61%, weekly 34%).
+**Least sure about:** the guide sentence states the container's mounts without §1.2's Unverified mark; the reviewer judged the claim a decision-62 rule rather than a runtime observation, and the old sentence carried no mark either.
+
+---
+
 ## 2026-12-03 15:39 — core/214 a-test-restores-a-swept-resumed-pair
 
 **Decided:** nothing; no decision in any sub-project, decision 168 amended in place. **This unit:** `a_swept_resumed_pair_is_restored_through_the_later_runs_id_and_republished_as_revision_two` in `src/test_publish.rs`, over the real routes: a resumed pair published under the later run, its study directories, `result.json` and records removed, `report-data` answering `409`, every kept manifest subject (`resumed/run-a/*` included) restored through `PUT /test-runs/run-b/restore/{name}`, then `report-data` at revision 2 with `resumes` = run-a and a republish naming revision 1's manifest hash. It passed first time: no defect, no code change beyond the test. Decision 168's "no test restores one" is now a Measured clause; `open.md` drops "no test restores a pair", and its republish bullet's stale `tasks/api/172` pointer now names `embarch-api` 126 (Study) and 156 (Test run), mock Core only. The worker's first `open.md` wording put the file in reserve and it trimmed its own words back out; no debt filed.
