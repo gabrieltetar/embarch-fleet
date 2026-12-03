@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 16:21 — study-designer/109 compact-study-designer
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-study-designer/interfaces/hil-pdf.md` went from 11,190 to 10,964 B, 95 B under the out-of-reserve line. Its status line no longer calls the footer rule design: the worker confirmed `embarch-api`'s `WRAPPER` (`src/report_pdf.rs`), `refuse_footer` (`src/publish.rs`) and `footer_word` (`src/verify_report.rs`), and the footer section's bullets now say "Built" and name them. The cuts are wording (the Heckbert note, the review-round remark, a "shape" parenthetical, "narrowly", a trailing clause on one tick fixture); the reviewer checked that each cut claim survives in decision 91 or the "One implementation" paragraph. Every `Must not delete:` item survives. Human question answered yes in the commit message. Unparked by this leg (see `api/248`'s entry).
+**Merged:** `agent/study-designer/109-compact-study-designer` (no code commit; doc `f85dbc08`, cherry-picked from `73837970`). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch; `check-doc-size.py --pressure` no longer lists the file.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 77%, weekly 36%, wave 6).
+**Least sure about:** the reviewer read `embarch-api`'s code from the main checkout at `60cb644` rather than a pinned SHA; that is `origin/main` today, so the "built" claim holds for now.
+
+---
+
 ## 2026-12-03 16:20 — core/215 open-says-what-holds-a-test-runs-study-from-a-discard
 
 **Decided:** nothing; no new numbered decision, decision 112 amended in place. **This unit:** `embarch-core/open.md`'s "pending requirement" item and the matching sentence in `decisions/run-log.md` no longer say Core has no Test phase. Both now say `RunLog::discard` refuses an agent's token only for a published run (the study's own, or its Test run's, 149) or a not-clean one (112), so a clean study run of a Test run not yet published is not held, though retention keeps its captures (144), and a test's `requirements` sit in the signed record rather than as a hold. The worker read `src/run_log.rs` and found the task's reading right; the sentence was in decision 112's paragraph, not 111's as the task said. It filed no defect: whether the unpublished case should be held is a design question, and `open.md` now records it as unbuilt. `open.md` went into reserve (4,093 of 5,120 B), so it filed **`tasks/core/216-compact-core.md`** (`blocked`, `In flux: yes`, due 2026-12-18; unparks after a leg with no amendment to the Test-run publish items).
