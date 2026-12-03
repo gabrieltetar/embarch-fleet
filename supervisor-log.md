@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 16:11 — core/210 compact-core
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-core/spec.md` went from 9,203 to 9,027 B, 12 B under the out-of-reserve line: §1's CLI paragraph reworded (its command list kept, since nothing else in `embarch-core/` documents it), §5's 2026-09-09 split note gone, the `/status` bullet's `contract_version` remark gone (decision 13 still states the retirement and the bullet cites it), decision 12's error-body sentence shortened. Every `Must not delete:` item untouched. The worker answered the human question in its commit message: no §1 mission paragraph only repeats its decisions file; the next pointer candidates are §2's bullets restating decision 93 (the flashed-images record) and decision 42 (the route sweep). Unparked by this leg (see `api/247`'s entry).
+**Merged:** `agent/core/210-compact-core` (no code commit; doc `a02674fd`, cherry-picked from `62d5d948`). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch; `check-doc-size.py --pressure` no longer lists the file.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 66%, weekly 35%, wave 6).
+**Least sure about:** 12 B of headroom means the next core unit that adds a word to `spec.md` puts it back in reserve; it will have to file a new debt, and the worker named §2's decision-93 and decision-42 bullets as where to cut.
+
+---
+
 ## 2026-12-03 16:10 — api/247 pinned-hil-guide-takes-the-linkless-container-sentence
 
 **Decided:** nothing suite-wide, no new numbered decision. **At leg start, at `819ea5af`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. Leftover remote branches `agent/atlas/097-…` (blocked on the owner's word) and `agent/ui/059-diff-new-lines-republish` left alone, as before. Budget PROCEED (5-hour 66%, weekly 35%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Fleet Ready empty; `finish` moved nothing (EMB-334 and EMB-136 still have open tasks). Refill owed on depth and spread (1 dispatchable, 1 scope). **The sweep read every `open.md`, the roadmap's Next and the reversals in full** (205 items; reversals carry no unaddressed follow-up); the sources had moved only by `core/214` and `api/246` since the previous leg's full sweep. **I unparked three compaction debts whose own `Unparks when:` had fired**, setting `In flux: no` with the reason in each file (`95315580`): `core/210` (no core unit edited `embarch-core/spec.md` since `core/209` at 13:10, two legs of core units since), `study-designer/107` (its "unit queue empties" arm: no study-designer task open) and `ui/141` (`tabs.md` unchanged since `ui/140`, nothing queued against the Confirm row). **Filed two stale open items for the next leg** (`19363e32`): `core/215` (`open.md` and decision 111 say Core has no Test phase; `RunLog::discard` now refuses an agent's discard once a Test run is published, and an unpublished one's clean study is not held) and `api/248` (`open.md` says Core must record step targets; core 155 records them and api 149 judges under them). Claimed four, one pushed commit each, one foreground wave of four; all four reported. **This unit:** `guide/hil-guide.md` in `embarch-api` is byte-identical with `suite/hil-guide.md` again (`cmp` clean on the merge result); the worker saw `tests/guide_cli.rs` red before the copy and green after. **`embarch-api` `main` is green on the drift test again**, which every `api` gate since `doc/106`'s push needed.
