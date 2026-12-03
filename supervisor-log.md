@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 14:18 — chat/060 memory-menu-shows-enforced-rules
+
+**Decided:** nothing suite-wide; new `embarch-chat` decision 126 (`decisions/promptu.md`); 98 not amended. **This unit:** the rail's Memory menu draws `promptu memory --json`'s `hooks` scope as an **Enforced** group, one row per rule with its name, block or warn, what it matches, where it applies and, for a malformed rule, its `problem` in words; a click opens the rule's file. With no rules the group says "No hook rules enforced here." A memory entry with `enforced_by` shows "enforced by <file>", and clicking the mark opens the rule file, not the entry. `chatHost.ts` adds each rule's `file` and each `enforced_by` to the set the menu may open, so decision 98's rule holds: the page still cannot name a path of its own (the host test still refuses `/etc/passwd`). `HookRule` and `enforced_by` are optional in `src/promptu/cli.ts`, so a `promptu` that sends neither leaves the group empty. `spec/input.md` describes the group. This closes EMB-602's second half, after `promptu/026`.
+**Merged:** `agent/chat/060-memory-menu-shows-enforced-rules` (code `0afd916`, ff on `embarch-chat`; doc `385037cd`, cherry-picked from the worker's branch). No comment in the code diff. Gate on the merge result, re-run by this leg: `npm ci`, `build`, `typecheck` green; `npm test` with the desk gate binary 466 passed, 0 failed, 3 skipped; `test:webview` all checks passed; `check-docs.py` 12/12; ownership green on both branches; client names clean. The `embarch-chat` main checkout was pulled to `0afd916`. Its `features.d` row (`chat-067-memory-enforced-group`) was assembled in the `api/243` fold.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none. Not seen against a real `promptu` with `hook_rules_dir` set, nor in a real window; the owner sets that key in `~/.config/embarch-promptu/config.toml` before his user-level rules appear.
+**Budget:** PROCEED at leg start (5-hour 5%, weekly 28%, wave 6).
+**Least sure about:** the group is labelled by the page from a scope name, so a later `promptu` renaming the `hooks` scope would leave an unlabelled group rather than fail a test.
+
+---
+
 ## 2026-12-03 14:17 — umbrella/135 doctor-check-20-fix-clears-its-warning
 
 **Decided:** nothing suite-wide; new `embarch-umbrella` decision 76 (`decisions/container-statement.md`); 75's check-20 wording now points at it, 72 untouched (its file is over its limit). **This unit:** check 20's `grant-without-statement` fix line no longer says to re-install without `--agent-in-container` (72 keeps the grant across a re-install, so that never cleared it). It now says: from your own terminal run `embarch-api person statement --container yes`, once every agent session on this machine runs in a container; if one does not, no command removes the grant yet (decision 76). A grant plus a container statement judges `agree`, so the next `doctor` passes. The test asserts the fix names the statement command built from `STATEMENT_ARGS`, does not name `install-core`, and that grant plus container is `agree`. Only `WARN_FIX` and its test changed in code; `decisions.md`'s index and `interfaces/doctor-chain.md` row 20 match. **No removal command was built**: the worker judged it untestable without a real Core and elevation on two platforms and filed it as EMB-668 (Fleet Ready, gap). So EMB-667's second "where they do not" case is answered by a sentence, not a command. `open.md` untouched (still in reserve, `umbrella/127` parked).
