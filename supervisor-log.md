@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 16:34 — promptu/028 docs-say-steps-2-and-3-are-installed
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** promptu's docs no longer say build steps 2 and 3 are uninstalled or that the installed plugin is 0.1.0. `spec.md`'s status line, plugin bullet and §2b heading, `spec/status.md`, `spec/build-steps.md`'s headings and `open/steps-1-3.md`'s two install items now say steps 2 and 3 are installed at 0.3.0 since 2026-10-30 `[measured 2026-12-03]`, and step 4's review skill (0.4.0, `promptu/023`) is not. The worker re-read both Claude Code logins' install records and they matched mine. What stays open is unchanged: nothing of step 3 has run in the owner's VS Code against the real Sonnet pass or from a real Start work, block mode is off, P12 and P15 wait. Before merging I checked the installed `promptu` CLI too: 0.2.0, dated 2026-11-29, with step 3's `original` and `stats`, so "step 3 installed" holds for the CLI half as well. No config folder is named in the docs. `spec.md` is 8,429 B, out of reserve.
+**Merged:** `agent/promptu/028-docs-say-steps-2-and-3-are-installed` (no code commit; doc `f8145aea`, cherry-picked from `fe9fe73c`). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at dispatch (5-hour 86%, weekly 37%, wave 4); PROCEED at leg end (5-hour 88%, weekly 37%). Three units, all landed; **the leg ends one short of its cap because nothing dispatchable is left**, and it does not dream, since its own refill found work. **For the next leg:** refill is owed on depth; the only sources this leg changed are the three files above plus `embarch-core/open.md` (wording), so expect the sweep to find nothing and the leg to dream (`--dream-check` first; no dream has been posted today). **A candidate a dream may offer, from `embarch-desk/open.md`:** "No draft has been sent and no tile has reached Harvest [measured 2026-10-22]" and the two unseen Linear MCP writes are probably stale after six weeks of use, but only the owner's desk can say, so I filed nothing. Still in reserve and parked: `embarch-umbrella/open.md` (`umbrella/127`, due 12-18), `embarch-dev-bench/spec.md` (`dev-bench/052`, due **12-10**, a week out; read its park against the split-first rule when it falls due). `embarch-core/open.md` is out of reserve by 3 B. Bench `api/059`, `dev-bench/038` stay `open` (neither role attached). `status.d/os-roadmap-embarch-os.md` (the owner's) is still unfolded.
+**Least sure about:** "installed" rests on the install records and the cache, not on the plugin having loaded in a session; the docs keep that half open.
+
+---
+
 ## 2026-12-03 16:33 — ui/145 trace-open-drops-a-pointer-to-a-compaction-task
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-ui/open/trace.md`'s live Time chart item no longer ends "Unparks `tasks/core/093`". That number was filed on 2026-09-18 as a verbatim split of `embarch-core/decisions/streams.md` and folded on 2026-09-28 (`fc08de8f`), so the item promised an unpark that could not happen. The worker searched `tasks/` for a queued task that runs the traced half and found none (`ui/007` and `outpost/002` are parked and cover other things), so it dropped the sentence and left the trigger as written. It filed no bench task, as told.
