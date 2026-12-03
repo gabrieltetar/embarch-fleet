@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 01:38 — ui/138 bench-banner-names-running-studies-and-the-lease
+
+**Decided:** nothing suite-wide, no new numbered decision. Decision 57 (`embarch-ui/decisions/shell.md`) rewritten in place. **This unit:** selecting a desk with a saved bench now fetches `/api/studies` and a new `/api/lease` proxy (`studies_api::api_lease` over the client's `lease_show`, `{"lease": null}` when Core has none, 502 when unreachable) before anything reaches the canvas; the banner names each running study by name and id and the lease holder with its purpose, says so in a line when Core is unreachable, and "Review it on Topology" stays disabled until both answers are in. With neither, it shows "No study is running and no bench lease is held." where it used to show nothing. **In the fold, by me:** `embarch-desk/open.md`'s "Is the bench busy? sees studies only" bullet deleted as resolved, and desk decision 37 (`decisions/desks.md`) now says the banner names a running study and the bench lease's holder. **Also by me, in `embarch-ui`:** `0de500e` records the `Cargo.lock` line `api/232`'s `toml` dependency adds under `embarch-core-client`, so `main` builds without a lockfile change; `embarch-umbrella` still owes the same one line at its next build.
+**Merged:** `agent/ui/138-bench-banner-names-running-studies-and-the-lease` (code `267d342` plus supervisor `0de500e`, ff on `embarch-ui`; doc `a79edeed`, cherry-picked from `f110b2d2`). Gate on the merge result, re-run by this leg against `embarch-api` at `5a6b3b0`: `cargo build`, `test` (376 passed, none failed), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none needing a board. A full `tests/browser/drive_desk.py` run against a current `embarch-desk` binary is owed: the worker's three new banner checks passed, but earlier sections (Move 404, `POST /drafts` 422, a Desk notes strip check) failed against the main checkout's stale desk binary (recorded in the task file).
+**Budget:** PROCEED at leg start (5-hour 13%, weekly 15%, wave 6; normal caps).
+**Least sure about:** the browser drive's older sections were never seen green here, so whether they fail only on a stale desk binary or on something this unit's banner wait changed is the worker's reading, not checked.
+
+---
+
 ## 2026-12-03 01:35 — core/200 core-keeps-the-container-statement
 
 **Decided:** nothing suite-wide. Decision 165 (`embarch-core/decisions/run-log.md`) is the worker's own; decision 109's "nothing is refused by scope" sentence in `decisions/auth.md` now points to it. **This unit:** Core keeps the engineer's statement of where the agent runs. `GET /statement` answers either token with `{stated: true, agent_in_container, date, seq}` or `{stated: false}`; `GET /statement/card` (person token only) returns the statement, the exact text the person states and a single-use nonce from decision 133's issuer, keyed `statement`; `PUT /statement` (person token only) spends the nonce and appends one chained run-log entry `type: "statement"` with the text's SHA-256 and `scope: "person"`. `/status` carries `statement`. All three routes are lease-open; the two person routes sit in a new `STATEMENT_ROUTES` list in `token_store.rs`, and `DOCUMENTED_ROUTE_COUNT` moved 74 to 76. The passkey touch is named in the decision and not built. `interfaces/hardware.md` went into reserve, so the worker filed `tasks/core/201-compact-core.md` (due 2026-12-18, `In flux: no`). This unblocks EMB-456, EMB-452 and EMB-460 in Fleet Ready once EMB-468 reads Done.
