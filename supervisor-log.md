@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 15:16 — api/245 decision-162-says-what-a-test-run-record-carries
+
+**Decided:** nothing suite-wide, no new numbered decision; decision 162 amended in place. **This unit:** decision 162's Test-run sentence no longer carries `[Assumed]`: it says Core writes no `observed.statement` into a Test run's record today, citing `embarch-core`'s `src/test_run_record.rs` (its `observed` holds `core`, `mode`, `release` and `call_log` only) and core decision 170, so `verify` always takes the absent-key path for a Test run and keeps today's shape and label, and the present-key path is reachable only once Core writes the key. No code change: `verify`'s Test-run path is right for an absent key, so the task's stop rule did not fire. No reversals fragment: the worker judged 162's mark an honest assumption rather than a false claim, and I agree; it was marked as unread, not stated as fact.
+**Merged:** `agent/api/245-decision-162-says-what-a-test-run-record-carries` (no code commit; doc `ba12b6d2`, cherry-picked from `6275c455`). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 47%, weekly 33%, wave 6).
+**Least sure about:** the reviewer confirmed Core's side from source and grepped `verify_test.rs` rather than reading it, so that `verify` handles a Test-run record with `release` and no `statement` the way 162 now says rests on `api/244`'s own tests.
+
+---
+
 ## 2026-12-03 15:16 — core/212 compact-core
 
 **Decided:** nothing suite-wide, no new numbered decision. **At leg start, at `f8cb4650`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. Budget PROCEED (5-hour 47%, weekly 33%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Fleet Ready empty; `finish` moved nothing. Refill owed on depth and spread (1 dispatchable, 1 scope, wave 6), so a full sweep of every `open.md`, the roadmap's Next and the reversals: it filed three tasks, each an open item that names built work as unbuilt or an `[Assumed]` the next unit settled: `api/245` (decision 162's Test-run sentence, from `api/244`'s handoff), `core/213` (`open/designed-not-built.md` still lists the restart reconcile decision 153 built) and `promptu/027` (`open.md` says decision 30's sheet is unbuilt; decision 30 says built). **`suite/067` announced and parked** (`ts` `1796335974.772949`, 15:12, window closes 15:42, `**Announced:**` line in the task file): the studies guide's §5 to `suite/analog-guide.md` and the user guide's §8 to `suite/troubleshooting.md`, byte-identical, headings kept as pointers. Claimed `core/212`, `api/245`, `promptu/027` one commit each, one foreground wave of three, doc-only worktrees; all three reported. **This unit:** `embarch-core/decisions/publish.md` went from 11,522 to 11,059 B, exactly the out-of-reserve line: decision 116's Core file list is now a pointer at `interfaces/publish.md`, its fetch-route paragraph shorter (the pending-revision rule and EMB-241 kept), and words trimmed in 116, 119 (its Measured and Not run lists) and 120. Every `Must not delete:` item survives. The worker answered the human question "yes" in the commit message with the deleted text quoted.
