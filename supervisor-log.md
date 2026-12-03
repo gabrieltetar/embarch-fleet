@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 12:20 — outpost/032 two-decisions-count-three-host-only-test-legs
+
+**Decided:** nothing suite-wide, no new numbered decision; two decisions amended in place. **At leg start, at `f32b98a8`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. Budget PROCEED (5-hour 38%, weekly 23%, wave 6; normal caps). Bench: neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue; 2026-12-02 already folded. Fleet Ready held 19 issues; I split four at `529e40f9` (EMB-664 to `api/238`, as the last leg asked, EMB-396 to `ui/143`, EMB-643 to this unit, EMB-604 to `core/208`), ran `filed` on each, announced (`ts` `1796324748.852639`), claimed one commit each and dispatched one foreground wave of four; all four reported. **EMB-563 closed, not split:** `embarch-core` `3f41ff8` already grants the INTERACTIVE group read on both token files, with a test of the `icacls` arguments; the live check on a service-run Windows install is the owner's, and the close comment says so. Before splitting EMB-396 I checked the last leg's worry: the UI's `/api/signals` proxy already takes `SignalLink`, which carries `baud`, so it needed no client method. Refill read "not owed" at `--wave 4`. **This unit:** `embarch-outpost/decisions/testing.md` decision 22's title says every toolchain-free leg runs above the `WEST` guard, and 26's CI sentence names `decoder_unit.py`, `vocab_check.py` and `cmake -P tests/build_id_compose.cmake`; 43 B added, inside the file's 55 B. **In the fold, by me:** `suite/decisions/tooling.md` decision 2 names the three legs and `67e6eaa`, from the worker's fragment; its "Why not" paragraph keeps "two host legs" because it is the 2026-09-11 reasoning, which the issue said to keep. Decision 22's "the guard moved below both" now says "below them".
+**Merged:** `agent/outpost/032-two-decisions-count-three-host-only-test-legs` (no code commit; doc `efe9224e`, cherry-picked from `7dd0e356`). `check-docs.py` 12/12; ownership green on the doc branch.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 38%, weekly 23%, wave 6); PROCEED before the wave (5-hour 40%).
+**Least sure about:** decision 26 still says a bare checkout "runs both host legs" before the guard, describing the 2026-09-07 check; I left it as history, and a reader counting legs today could still trip on it.
+
+---
+
 ## 2026-12-03 11:58 — ui/142 study-card-discards-captures-and-shows-the-discard
 
 **Decided:** nothing suite-wide, no new numbered decision. **This unit blocked on a split I got wrong:** EMB-635 asks the UI to call Core's `POST /study/{id}/discard` and `GET /study/{id}/log`, and I wrote it as a `ui` task without checking how the UI reaches Core. It goes through `embarch-core-client`, inside `embarch-api`, which has neither call and keeps `base_url` and `dispatch` `pub(crate)`, so the worker could not make either call from `embarch-ui` without a second HTTP client. It stopped in about a minute, changed no code, and filed EMB-664 (Fleet Ready, `api`): `CoreClient::discard_study` and `CoreClient::study_log` with stub-Core tests; EMB-605 (the agent-side discard verb) will want `discard_study` too. **In the fold, by me:** the task's `Unparks when:` names the `api` task to be split from EMB-664, and its state line says the miss was the split's. `embarch-core/open.md`'s "does not call the discard yet" stays, since it is still true.
