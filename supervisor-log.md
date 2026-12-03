@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 15:01 — api/241 compact-api
+
+**Decided:** nothing suite-wide, no new numbered decision. **At leg start, at `4296d72e`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. The owner's own `.dev-worktrees/` were left alone. Budget PROCEED (5-hour 40%, weekly 32%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Fleet Ready empty; `finish` moved nothing. Refill owed spread-only (3 scopes against a wave of 6); the one source changed since 2026-12-03 14:27 was `embarch-umbrella/open.md`, whose change (`umbrella/136`) adds an owner hardware debt only, so the sweep filed nothing. Announced (`ts` `1796335058.467929`), claimed `api/241`, `core/207`, `doc/104` one commit each, dispatched one foreground wave of three (doc-only worktrees; no code repo change in any of them); all three reported. Wave 2 is `doc/105`; `core/212` is left for the next leg at the cap of four. **This unit:** `embarch-api/interfaces/studies.md` went from 11,110 to 10,967 B, out of reserve: the `study_measurements` row's test sentence is now "Tested against a mock Core only (`core_client_http.rs`)" and the `study_stream_load` `404` lost its explanatory clause. The `discard_study`/`study_log` paragraph (decisions 157 and 159) is untouched. The worker answered the task's question "no" from this file's rows and decisions 157 and 159, and did not read `spec.md`, so the compaction pass's human question is unanswered for `embarch-api`.
+**Merged:** `agent/api/241-compact-api` (no code commit; doc `cf207c55`, fast-forward). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 40%, weekly 32%, wave 6).
+**Least sure about:** the file is only 92 B under the reserve line, so the next `api` unit that adds a row to it puts it straight back in reserve.
+
+---
+
 ## 2026-12-03 14:54 — doc/103 agent-guide-says-what-an-agent-in-its-container-has
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `suite/agent-guide.md` gains §1.2 "In the agent's container": the ten mounts of `embarch-umbrella` decision 62 with their modes (the `/work` row carrying decision 66's clone at `/work/<repo folder>`), "The person's token is never in the container", the network decision 63's firewall allows, how work reaches the person (commits pushed to `person` and fetched, `embarch-api` to Core through the outbox link, decision 66's copy on start), and "build and run only inside", under an **Unverified** line because no container has been started. Core's fingerprint copy is not named: no decision gives it a mount, and the worker would not infer one. `suite/hil-guide.md`'s "what the engineer's container statement excludes is not settled yet" paragraph is one sentence now: in the engineer's account the agent can reach what that account can; in a container it cannot, and §1.2 says what it has. **In the fold, by me:** both `status.d` fragments applied verbatim except the reviewer's two nits: the "decisions 62 to 67" link now links 62-64, 66 and 67 to their own files, and the outbox sentence carries decision 66's two exceptions (the top-level `embarch.toml` and `build/`), which I checked in that decision; and the hil-guide replacement links §1.2 rather than naming it in plain text.
