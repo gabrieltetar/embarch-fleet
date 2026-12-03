@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 16:12 — ui/141 compact-ui
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-ui/spec/tabs.md` went from 9,264 to 9,032 B, 7 B under the out-of-reserve line, wording only: the intro's duplicated "Current truth" and "What each tab does" clauses, and filler in the Desk, Topology, Live Study, Confirm, Atlas and every-tab rows. Every decision number survives, and so does the Confirm row's nonce, person's token and refusal-reloads-the-card account, with the container-statement line (115). The reviewer noted one borderline cut it did not call a finding: the go card's "prepared Test run" now reads "prepared run" (`decisions/confirm-tab.md` still says Test run). Human question answered yes in the commit message. Unparked by this leg (see `api/247`'s entry).
+**Merged:** `agent/ui/141-compact-ui` (no code commit; doc `fca2d963`, cherry-picked from `6c52d2a4`). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch; `check-doc-size.py --pressure` no longer lists the file.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 66%, weekly 35%, wave 6); PROCEED at leg end (5-hour 74%, weekly 35%). Four units, the cap, all landed. **End of leg:** Fleet Ready empty all leg. Open and dispatchable: **`core/215`** (`open.md` and decision 111 say Core has no Test phase; doc-only, with a stop rule to file rather than change discard behaviour) and **`api/248`** (`open.md` says Core must record step targets), both filed by this leg's sweep; take both in one wave. Expect the next refill to find little: this leg's full sweep found only those two. **Worth a check before 2026-12-18:** `study-designer/109`'s "footer rule is still design" (see `study-designer/107`'s entry). Three files stay in reserve, all parked: `embarch-umbrella/open.md` (`umbrella/127`), `embarch-study-designer/interfaces/hil-pdf.md` (`109`), `embarch-dev-bench/spec.md` (`dev-bench/052`); `core/spec.md` (12 B) and `ui/spec/tabs.md` (7 B) sit just under the line. Bench `api/059`, `dev-bench/038` stay `open` (neither role attached). `status.d/os-roadmap-embarch-os.md` (the owner's) is still unfolded.
+**Least sure about:** 7 B of headroom in `tabs.md`: the next `ui` unit that touches it will need a new debt, and a wording-only pass may have little left to give.
+
+---
+
 ## 2026-12-03 16:11 — study-designer/107 compact-study-designer
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-study-designer/spec.md` went from 9,050 to 8,729 B, 310 B under the out-of-reserve line: the "No `extern "C"` surface" paragraph is gone (decisions 7 and 23 hold the FFI retirement, in `decisions/ci.md` and `decisions/crate.md`), the discriminant-reuse history clause is gone from the invariants (decision 39's text in `decisions/wire.md` keeps it in full), and the index paragraph's `pdf-text` and HIL-file-shapes entries are shorter. Every built half keeps its feature name and interface-doc link. Human question answered yes in the commit message. **`interfaces/hil-pdf.md` was left alone**, still in reserve and parked under `study-designer/109`; that task's "footer rule is still design" may be stale (embarch-api's footer wrapper and `verify`'s check 4 band, api decision 123, look built), which a leg should check before the 2026-12-18 due date. Unparked by this leg (see `api/247`'s entry).
