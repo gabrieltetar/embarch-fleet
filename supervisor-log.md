@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 12:46 — core/201 compact-core
+
+**Decided:** nothing suite-wide, no new numbered decision. **At leg start, at `188d95e4`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. Budget PROCEED (5-hour 51%, weekly 25%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue; 2026-12-02 already folded. Fleet Ready held 14 issues; I split two at `cb5f7afc` (EMB-662 to `api/239`, as the last leg suggested, and EMB-607 to `dev-bench/054`), ran `filed` on each, took the already-open `ui/142` and this compaction as the other two, announced (`ts` `1796326284.167769`), claimed one commit each and dispatched one foreground wave of four; all four reported. Refill read "not owed" at `--wave 4` (5 dispatchable across 4 scopes). **`ui/142` resumed on its first dispatch's branch:** the `embarch-ui` branch fast-forwarded to `origin/main`; the doc branch rebased onto it (its one commit was already on `main` as `7517a382`) and I moved the pushed doc branch to that tip with `--force-with-lease` so the worker's push was a fast-forward. **This unit:** the `/status` row of `embarch-core/interfaces/hardware.md` keeps its field set, the pinning-test statement and every decision pointer, and drops per-field rationale its decisions already carry; 11,112 to 10,733 B, out of reserve. No decision file touched. The worker's answer to the pass question: the interface doc alone answers routes, field sets, refusals and the pinning test; why a field exists is one hop away in 13, 67, 68 and 93.
+**Merged:** `agent/core/201-compact-core` (no code commit; doc `65d75594`, cherry-picked from `4eab3855`). `check-docs.py` 12/12; ownership green on the doc branch.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 51%, weekly 25%, wave 6); PROCEED before the wave (5-hour 52%, inside the reset grace).
+**Least sure about:** this worker and `dev-bench/054`'s both committed with `git add -A` despite the hook's warning; every diff I read held only the unit's paths, but the habit is the one that swept the owner's fragments in legs 004 and 005.
+
+---
+
 ## 2026-12-03 12:26 — ui/143 signals-form-takes-a-direct-signals-baud
 
 **Decided:** nothing suite-wide, no new numbered decision; one sentence added under `embarch-ui` decision 10's 2026-10-26 amendment citing `embarch-topology` 37. **This unit:** `assets/index.html` gains a `sig-baud` input inside the direct-route fields, so it shows only for a direct route; `assets/app.js`'s `submitSignal` adds `baud` to the `POST /api/signals` body only for a direct route with the field filled and refuses a non-integer or a value under 1 in the dialog, `openSignalDialog` prefills it when moving a route, and `routeCell` shows "N baud" beside the direct badge. The proxy already took `SignalLink`, which carries `baud`, so `src/` changed only by a test: a direct signal declared with a `baud` reaches the stub Core with it and one without sends none. `tests/browser/drive_topology.py` gained a check that the field shows and hides with the route and a filled baud is declared; **nobody has run it**. `spec/tabs.md` untouched, so `ui/141` stays parked. **In the fold, by me:** the issue placed the "no field yet" sentence in `suite/studies-guide.md` §4; it was in `suite/trace-guide.md` §1 step 1, and the worker aimed its fragment there. That step now says the form's **baud** field sets it, blank means Core's default, and the CLI and tool set the same field.
