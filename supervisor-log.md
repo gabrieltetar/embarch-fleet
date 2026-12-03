@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 16:11 — study-designer/107 compact-study-designer
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-study-designer/spec.md` went from 9,050 to 8,729 B, 310 B under the out-of-reserve line: the "No `extern "C"` surface" paragraph is gone (decisions 7 and 23 hold the FFI retirement, in `decisions/ci.md` and `decisions/crate.md`), the discriminant-reuse history clause is gone from the invariants (decision 39's text in `decisions/wire.md` keeps it in full), and the index paragraph's `pdf-text` and HIL-file-shapes entries are shorter. Every built half keeps its feature name and interface-doc link. Human question answered yes in the commit message. **`interfaces/hil-pdf.md` was left alone**, still in reserve and parked under `study-designer/109`; that task's "footer rule is still design" may be stale (embarch-api's footer wrapper and `verify`'s check 4 band, api decision 123, look built), which a leg should check before the 2026-12-18 due date. Unparked by this leg (see `api/247`'s entry).
+**Merged:** `agent/study-designer/107-compact-study-designer` (no code commit; doc `2deb21c9`, cherry-picked from `18a94ec7`). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch; `check-doc-size.py --pressure` no longer lists the file.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 66%, weekly 35%, wave 6).
+**Least sure about:** whether `study-designer/109`'s footer rule is really still design; I read only the api side's open item and hil-pdf.md's status line, not `report_pdf`'s wrapper.
+
+---
+
 ## 2026-12-03 16:11 — core/210 compact-core
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-core/spec.md` went from 9,203 to 9,027 B, 12 B under the out-of-reserve line: §1's CLI paragraph reworded (its command list kept, since nothing else in `embarch-core/` documents it), §5's 2026-09-09 split note gone, the `/status` bullet's `contract_version` remark gone (decision 13 still states the retirement and the bullet cites it), decision 12's error-body sentence shortened. Every `Must not delete:` item untouched. The worker answered the human question in its commit message: no §1 mission paragraph only repeats its decisions file; the next pointer candidates are §2's bullets restating decision 93 (the flashed-images record) and decision 42 (the route sweep). Unparked by this leg (see `api/247`'s entry).
