@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 15:49 — suite/067 compact-suite-guides
+
+**Decided:** nothing new; ran the parked `suite` task announced at 15:12 (`ts` `1796335974.772949`) by the previous leg, after its window closed at 15:42 with no reply in the thread, without re-announcing. **This unit, by my own hands:** `suite/studies-guide.md` §5 moved byte-identical to new `suite/analog-guide.md`, and `suite/user-guide.md` §8 to new `suite/troubleshooting.md`, each checked with `diff`; both old headings stay with a one-line pointer. The troubleshooting table keeps its §9, §3 and §5.1 references unchanged and its status line says they are the user guide's. Re-pointed: the user guide's §2 row ("see §8"), `embarch-dev-bench/spec/analog.md` and `embarch-analog-capture-proposal.md` ("studies guide §5"); `embarch.md` §6 gains a row for each new guide. Studies guide 23,269 to 17,293 B, user guide 24,223 to 20,861 B, both out of reserve; every `Must not delete:` item survives in place or moved. Human question answered yes in the commit message. **`embarch-analog-capture-proposal.md` is a top-level doc neither of `fleet.toml`'s lists classifies**: `check-ownership.py --supervisor` names it; classifying it is the owner's.
+**Merged:** no worker branch; doc `c506ea51` (the split) and this fold commit. `check-docs.py` 12/12 before and after.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 55%, weekly 33%, wave 6); PROCEED at leg end (5-hour 66%, weekly 35%). Four units, the cap, all landed. **End of leg:** Fleet Ready empty all leg. Open and dispatchable: **`api/247` alone**, the byte copy of `suite/hil-guide.md` into `embarch-api`'s `guide/hil-guide.md`; **until it lands, `embarch-api`'s `tests/guide_cli.rs` is red wherever `embarch-doc` is a sibling**, so take it first. The next leg's refill is owed on depth and spread; this leg's full sweep found only `api/246` and `core/214` beyond what the previous leg's had, so expect little unless sources move. Bench `api/059`, `dev-bench/038` stay `open` (neither role attached at leg start). `status.d/os-roadmap-embarch-os.md` (the owner's) is still unfolded.
+**Least sure about:** whether "every section number below is the user guide's" is enough for a reader landing on `suite/troubleshooting.md` cold; rewording the §9, §3 and §5.1 references into links would have broken the byte-identical move, and the reviewer did not flag it.
+
+---
+
 ## 2026-12-03 15:45 — doc/106 hil-guide-container-sentence-reads-without-a-link
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `suite/hil-guide.md`'s "Every mode" sentence no longer links `agent-guide.md` §1.2, a relative link that was dead in what `embarch-api guide hil` prints to an adopter's agent (decision 108 ships the guide in the binary). It now ends: "in a container you cannot, and you have only what it mounts for you (your clone, the exchange and outbox, the agent token), never the person's token or home folder." The guide holds no link again. Filed by this leg from `api/246`'s worker and reviewer. **In the fold, by me:** the worker's `status.d` fragment applied verbatim (a `doc` worker cannot write `suite/`), and **`tasks/api/247` set `open`** (it was `blocked` on this unit). **From this push until `api/247` lands, `embarch-api`'s `tests/guide_cli.rs` is red wherever `embarch-doc` is a sibling**, every fleet worktree included: `api/247` is the next leg's first `api` unit, and it is a byte copy.
