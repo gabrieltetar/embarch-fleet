@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 16:33 — ui/145 trace-open-drops-a-pointer-to-a-compaction-task
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-ui/open/trace.md`'s live Time chart item no longer ends "Unparks `tasks/core/093`". That number was filed on 2026-09-18 as a verbatim split of `embarch-core/decisions/streams.md` and folded on 2026-09-28 (`fc08de8f`), so the item promised an unpark that could not happen. The worker searched `tasks/` for a queued task that runs the traced half and found none (`ui/007` and `outpost/002` are parked and cover other things), so it dropped the sentence and left the trigger as written. It filed no bench task, as told.
+**Merged:** `agent/ui/145-trace-open-drops-a-pointer-to-a-compaction-task` (no code commit, the pushed `embarch-ui` branch is empty; doc `5fae56d9`, cherry-picked from `c4137c2c`). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at dispatch (5-hour 86%, weekly 37%, wave 4).
+**Least sure about:** whether the traced live-chart run deserves a bench task of its own; nothing queues it, and I left that to the owner rather than invent one.
+
+---
+
 ## 2026-12-03 16:33 — core/216 compact-core
 
 **Decided:** nothing suite-wide, no new numbered decision. **At leg start, at `63fc7d30`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. Budget PROCEED (5-hour 83%, weekly 36%, wave 4; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Fleet Ready empty; `finish` moved nothing (EMB-334, EMB-136 still have open tasks). Refill owed on depth and spread (0 dispatchable). **Sweep:** `collect-open-questions.py` read in full (205 items); roadmap Next is hardware-gated; reversals unchanged. Filed two stale items (`c475a134`): **`ui/145`** (`embarch-ui/open/trace.md` said "Unparks `tasks/core/093`", but `core/093` was a decision split folded 2026-09-28) and **`promptu/028`** (promptu's docs said steps 2 and 3 are not installed and the plugin is 0.1.0; I read both Claude Code logins' install records, 0.3.0 from `f58c0ae` since 2026-10-30). **I unparked `core/216`** in the same commit, `In flux: no`: the Test-run publish and restore item last changed at `core/214` (15:32), the leg since touched only the discard item, and nothing queued or in Fleet Ready amends either. Claimed three, one pushed commit each; one foreground wave of three; all three reported. **This unit:** `embarch-core/open.md` went from 4,093 to 3,916 B, 3 B under the out-of-reserve line, wording only. Every item and cited decision number survives, and the pending-requirement item keeps its meaning. The reviewer noted that dropping "tested for a pair" from 168's line makes it agree with `decisions/test-publish.md`, which says no test restores a pair. Human question answered in the commit message.
