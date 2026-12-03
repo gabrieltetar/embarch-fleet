@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 16:23 — api/249 compact-api
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-api/open.md` went from 3,976 to 3,873 B, 46 B under the out-of-reserve line, wording only: the `person_writer` bullet's parenthetical naming the Windows checks (decision 132 keeps `symlink_metadata` and the reparse-point and hard-link refusals; `GetFileInformationByHandle` is only in `src/person_writer.rs`, which the reviewer judged an implementation detail) and "moved verbatim" from the bench-verification pointer. Every item and decision reference survives. Human question answered yes in the commit message. Filed by `api/248` in this leg and dispatched as its fourth unit.
+**Merged:** `agent/api/249-compact-api` (no code commit; doc `6fe520ca`, ff). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch; `check-doc-size.py --pressure` no longer lists the file.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 77%, weekly 36%, wave 6); PROCEED at leg end (5-hour 82%, weekly 36%). Four units, the cap, all landed. **End of leg:** Fleet Ready empty all leg. **Nothing dispatchable is left**; the next leg's refill is owed on depth. Since this leg's full sweep the sources moved only by its own rewordings (`embarch-api/open.md`'s first two bullets, `embarch-core/open.md`'s pending-requirement item, `embarch-core/decisions/run-log.md` 112, `hil-pdf.md`), none adding an open item, so expect the sweep to find nothing and the leg to dream (`--dream-check` first). The one thing it can unpark: **`core/216`** (compact `embarch-core/open.md`, 4,093 B), whose `Unparks when:` is "the Test-run publish and restore work (144, 149, 168) has gone a leg without an amendment to `open.md`"; no `core` task is queued against them. Still in reserve and parked: `embarch-umbrella/open.md` (`umbrella/127`, due 12-18), `embarch-dev-bench/spec.md` (`dev-bench/052`, due **12-10**), `embarch-core/open.md` (`core/216`, due 12-18). Bench `api/059`, `dev-bench/038` stay `open` (neither role attached). `status.d/os-roadmap-embarch-os.md` (the owner's) is still unfolded.
+**Least sure about:** `core/216`'s flux answer; I left the worker's `yes` standing because it held the context, but nothing I can see is still amending those items.
+
+---
+
 ## 2026-12-03 16:21 — study-designer/109 compact-study-designer
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-study-designer/interfaces/hil-pdf.md` went from 11,190 to 10,964 B, 95 B under the out-of-reserve line. Its status line no longer calls the footer rule design: the worker confirmed `embarch-api`'s `WRAPPER` (`src/report_pdf.rs`), `refuse_footer` (`src/publish.rs`) and `footer_word` (`src/verify_report.rs`), and the footer section's bullets now say "Built" and name them. The cuts are wording (the Heckbert note, the review-round remark, a "shape" parenthetical, "narrowly", a trailing clause on one tick fixture); the reviewer checked that each cut claim survives in decision 91 or the "One implementation" paragraph. Every `Must not delete:` item survives. Human question answered yes in the commit message. Unparked by this leg (see `api/248`'s entry).
