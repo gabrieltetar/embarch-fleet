@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 01:41 — suite/066 compact-suite
+
+**Decided:** the split's seam, on the owner's behalf: `embarch.md` §4 (the architecture sketch) moves to a new `suite/architecture.md` rather than §5's principles. Announced at `ts` `1796283092.303539` (00:31) by the previous leg; the thread stayed silent past 01:01, and this leg polled it at every unit boundary before running it as its last unit. **This unit:** §4 moved byte-identical to `suite/architecture.md`, its three relative links each gaining `../` and nothing else (checked with a `diff` against the pre-split file, and again by the reviewer); a pointer stays under the `## 4. Architecture sketch` heading so the repo's many "`embarch.md` §4" references still land, and §6's index gained a `suite/architecture.md` row per DOC-PROTOCOL §5. `embarch.md` 23,427 B to 19,384 B, out of reserve (it read 23,039 B as the line). **Compaction question, in my words:** yes; `embarch.md` still answers what the suite is, what each sub-project is and where it stands, and where to read next, and the sketch is one link from the heading that every citation names.
+**Merged:** `suite/066` (doc `6eca02bb` on `embarch-doc` main, executed in the leg worktree; no code repo). `check-docs.py` 12/12, `check-links.py` green.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 13%, weekly 15%, wave 6); PROCEED at leg end (5-hour 22%, weekly 16%). Four units, the cap. **End of leg:** `chat/055` (EMB-610) is open and dispatchable for the next leg; `check-ownership.py --supervisor` is green on my 24 paths but exits 1 on a pre-existing unclassified top-level doc, `embarch-analog-capture-proposal.md` (in the repo since 2026-11-19), which is the owner's to classify in `fleet.toml`.
+**Least sure about:** a reader who followed "`embarch.md` §4" for a specific claim (several `notes/` files cite it for the topology-CLI and Core-owns-the-ports points) now lands on a pointer and needs one more click, which the reviewer judged covered by the pointer's wording.
+
+---
+
 ## 2026-12-03 01:38 — ui/138 bench-banner-names-running-studies-and-the-lease
 
 **Decided:** nothing suite-wide, no new numbered decision. Decision 57 (`embarch-ui/decisions/shell.md`) rewritten in place. **This unit:** selecting a desk with a saved bench now fetches `/api/studies` and a new `/api/lease` proxy (`studies_api::api_lease` over the client's `lease_show`, `{"lease": null}` when Core has none, 502 when unreachable) before anything reaches the canvas; the banner names each running study by name and id and the lease holder with its purpose, says so in a line when Core is unreachable, and "Review it on Topology" stays disabled until both answers are in. With neither, it shows "No study is running and no bench lease is held." where it used to show nothing. **In the fold, by me:** `embarch-desk/open.md`'s "Is the bench busy? sees studies only" bullet deleted as resolved, and desk decision 37 (`decisions/desks.md`) now says the banner names a running study and the bench lease's holder. **Also by me, in `embarch-ui`:** `0de500e` records the `Cargo.lock` line `api/232`'s `toml` dependency adds under `embarch-core-client`, so `main` builds without a lockfile change; `embarch-umbrella` still owes the same one line at its next build.
