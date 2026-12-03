@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 11:56 — core/206 earlier-run-of-a-published-pair-publishes-alone
+
+**Decided:** nothing suite-wide, no new numbered decision; the worker amended 149 and chose **refusing** over renumbering, on the reason that renumbering would put two manifests over the same run's files. **This unit:** `pair_publisher` in `src/test_publish.rs` finds a companion `published` entry carrying `pair_run_id` for the run asked about, and `test_report_data`, which `report-data` and `publish` both go through, answers `409` naming the later run ("publish run-b again instead"). `revision_of` and its other readers (retention, discard, the verifier's segment read) are unchanged. A new test seals an interrupted run, resumes it, ends and publishes the pair, then gets the `409` on both routes for the earlier run, with no log entry added and no `r2` under its id, and the pair still republishes as revision 2. Decision 149 went into reserve (11,060 of 12,288 B), so the worker filed `tasks/core/207-compact-core.md` (`open`, `In flux: no`, due 2026-12-18); `core/201` (`interfaces/hardware.md`) is also open, so `core` now holds two dispatchable compaction tasks.
+**Merged:** `agent/core/206-earlier-run-of-a-published-pair-publishes-alone` (code `91a5867`, ff on `embarch-core`; doc `a951735c`, cherry-picked from `360d7e2a`). No comment in the code diff. Gate on the merge result, re-run by this leg: `cargo build`, `test` (693 passed, none failed, 2 ignored), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** the native Windows build of `embarch-core` (`gate.md`), owner's to run. No real resumed pair has been published, then had its earlier run published alone; the test runs fixture runs through the router.
+**Budget:** PROCEED at leg start (5-hour 27%, weekly 22%, wave 6).
+**Least sure about:** the reviewer's note, not filed: `embarch-api`'s Test-run publish (156) reads any `409` from `report-data` as a swept run, so for the earlier run of a pair with an earlier zip on disk it would restore files first and only then show this refusal; harmless, and worth folding into EMB-662, the next `api` unit on these routes.
+
+---
+
 ## 2026-12-03 11:55 — api/237 report-pdf-calls-the-shared-plot-ticks
 
 **Decided:** nothing suite-wide, no new numbered decision; decision 110 now says `plot_ticks` lives in `embarch-study-designer` under `pdf-text` and is re-exported. **This unit:** `src/report_pdf.rs` deletes `plot_ticks`, `Ticks`, `TickError`, `TICK_TARGET`, `step_of`, `pow10` and `tick_text`, and re-exports the shared four with one `pub use`, so `src/verify_report.rs` and `tests/report_pdf.rs` compile unchanged; the Typst-equality test passes against the shared function. Landed after `study-designer/108`, so the one remaining copy carries that unit's `OutOfRange` refusal. `open/unmeasured-details.md` no longer says the function lives here. **Also by me, in `embarch-api`:** `b3c6066` puts the module doc line the worker had reworded back to its earlier text, which was still true, under the owner's no-comments rule. **In the fold, by me:** `hil-pdf.md`'s "One implementation" paragraph no longer says `report_pdf` holds its own copy until this unit (the reviewer's note; the file is 43 B smaller and still in reserve), `features.d/study-designer-215-plot-ticks.md` says the same and names 108's refusal, and `tasks/study-designer/109`'s `Unparks when:` drops this unit and keeps the footer rule.
