@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 16:20 — core/215 open-says-what-holds-a-test-runs-study-from-a-discard
+
+**Decided:** nothing; no new numbered decision, decision 112 amended in place. **This unit:** `embarch-core/open.md`'s "pending requirement" item and the matching sentence in `decisions/run-log.md` no longer say Core has no Test phase. Both now say `RunLog::discard` refuses an agent's token only for a published run (the study's own, or its Test run's, 149) or a not-clean one (112), so a clean study run of a Test run not yet published is not held, though retention keeps its captures (144), and a test's `requirements` sit in the signed record rather than as a hold. The worker read `src/run_log.rs` and found the task's reading right; the sentence was in decision 112's paragraph, not 111's as the task said. It filed no defect: whether the unpublished case should be held is a design question, and `open.md` now records it as unbuilt. `open.md` went into reserve (4,093 of 5,120 B), so it filed **`tasks/core/216-compact-core.md`** (`blocked`, `In flux: yes`, due 2026-12-18; unparks after a leg with no amendment to the Test-run publish items).
+**Merged:** `agent/core/215-open-says-what-holds-a-test-runs-study-from-a-discard` (no code commit; doc `c0f2c3b9`, cherry-picked from `9a0aad03`). `check-docs.py` 12/12 on the merge result; ownership green on both branches.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 77%, weekly 36%, wave 6).
+**Least sure about:** `core/216`'s `In flux: yes` is thin, since no `core` task is queued against the Test-run publish items; the next leg can unpark it on its own condition rather than wait for the 2026-12-18 date.
+
+---
+
 ## 2026-12-03 16:20 — api/248 open-drops-the-step-targets-core-now-records
 
 **Decided:** nothing suite-wide, no new numbered decision. **At leg start, at `ba72e9eb`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. Budget PROCEED (5-hour 77%, weekly 36%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Fleet Ready empty; `finish` moved nothing (EMB-334, EMB-136 still have open tasks). Refill owed on depth and spread (2 dispatchable, 2 scopes). **Sweep:** `collect-open-questions.py` read in full (205 items); `git log` showed no refill source changed since 15:45, before the previous leg's full sweep, so it filed nothing new. **I unparked `study-designer/109`** (`0b8fe7e1`): its `Unparks when:` was "the footer rule is built", and `embarch-api`'s `report_pdf.rs` `WRAPPER`, `publish.rs` `refuse_footer` and `verify_report.rs` `footer_word` build it (api decision 123). Claimed `api/248`, `core/215`, `study-designer/109`, one pushed commit each; one foreground wave of three; all three reported. **This unit:** `embarch-api/open.md`'s first bullet no longer says Core must record step targets; it now says a row without `target` (an older Core) is read both ways and a real Core's row has not met check 3, citing decision 149. The worker checked `judge_steps` in `src/verify_test.rs` first. The edit put `open.md` in reserve (3,976 of 5,120 B), so the worker filed **`tasks/api/249-compact-api.md`** (`open`, `In flux: no`, due 2026-12-17).
