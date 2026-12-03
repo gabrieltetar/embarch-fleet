@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 16:20 — api/248 open-drops-the-step-targets-core-now-records
+
+**Decided:** nothing suite-wide, no new numbered decision. **At leg start, at `ba72e9eb`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. Budget PROCEED (5-hour 77%, weekly 36%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Fleet Ready empty; `finish` moved nothing (EMB-334, EMB-136 still have open tasks). Refill owed on depth and spread (2 dispatchable, 2 scopes). **Sweep:** `collect-open-questions.py` read in full (205 items); `git log` showed no refill source changed since 15:45, before the previous leg's full sweep, so it filed nothing new. **I unparked `study-designer/109`** (`0b8fe7e1`): its `Unparks when:` was "the footer rule is built", and `embarch-api`'s `report_pdf.rs` `WRAPPER`, `publish.rs` `refuse_footer` and `verify_report.rs` `footer_word` build it (api decision 123). Claimed `api/248`, `core/215`, `study-designer/109`, one pushed commit each; one foreground wave of three; all three reported. **This unit:** `embarch-api/open.md`'s first bullet no longer says Core must record step targets; it now says a row without `target` (an older Core) is read both ways and a real Core's row has not met check 3, citing decision 149. The worker checked `judge_steps` in `src/verify_test.rs` first. The edit put `open.md` in reserve (3,976 of 5,120 B), so the worker filed **`tasks/api/249-compact-api.md`** (`open`, `In flux: no`, due 2026-12-17).
+**Merged:** `agent/api/248-open-drops-the-step-targets-core-now-records` (no code commit; doc `e0924f83`, ff). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 77%, weekly 36%, wave 6); PROCEED at dispatch (5-hour 79%, weekly 36%).
+**Least sure about:** whether skipping a fresh judgement of every item was right; I read all 205, but with no source changed since the previous sweep I took its hardware-gated and owner's-call verdicts as they stood.
+
+---
+
 ## 2026-12-03 16:12 — ui/141 compact-ui
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-ui/spec/tabs.md` went from 9,264 to 9,032 B, 7 B under the out-of-reserve line, wording only: the intro's duplicated "Current truth" and "What each tab does" clauses, and filler in the Desk, Topology, Live Study, Confirm, Atlas and every-tab rows. Every decision number survives, and so does the Confirm row's nonce, person's token and refusal-reloads-the-card account, with the container-statement line (115). The reviewer noted one borderline cut it did not call a finding: the go card's "prepared Test run" now reads "prepared run" (`decisions/confirm-tab.md` still says Test run). Human question answered yes in the commit message. Unparked by this leg (see `api/247`'s entry).
