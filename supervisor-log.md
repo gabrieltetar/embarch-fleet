@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 02:30 — ui/139 desk-sign-in-wait-is-served-by-the-binary
+
+**Decided:** nothing suite-wide, no new numbered decision. Decision 6 (`embarch-ui/decisions/wiring.md`) amended in place by the worker: the sign-in wait is now one of the things served over SSE, rather than a named exception; it records why. **This unit:** a new route `GET /api/desk-signin-events/{state}` in `src/desk.rs`, behind the desk proxy's `same_origin` check, asks the desk's `/linear/signin/<state>` every 2 s from the binary and sends one `signin` event on the first answer that is not `waiting`, or one `signin-error` on the desk's 404 or an unreachable desk, then ends; `state` is percent-escaped into the desk path. `assets/desk.js` `waitForSignIn` opens one `EventSource`, closes it on the first event, and keeps the old messages and the `POST /sync` then `load` on success; no client timer fetches any more. `embarch-desk` unchanged. `spec.md`'s Invariants SSE bullet edited to match.
+**Merged:** `agent/ui/139-desk-sign-in-wait-is-served-by-the-binary` (code `1e54e95`, ff on `embarch-ui`; doc `e759bd2e`, cherry-picked from `971e5229`). Gate on the merge result, re-run by this leg against `embarch-api` at `8e57a32`: `cargo build`, `test` (371 passed, none failed, 4 ignored), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none needing a board. The page side has not been driven: no browser test covers `waitForSignIn`'s `EventSource`, and the route has met only a fake desk in unit tests.
+**Budget:** PROCEED at leg start (5-hour 23%, weekly 16%, wave 6; normal caps).
+**Least sure about:** the not-connected message on a 404 is written by `embarch-ui`, not passed through from the desk, so if the desk's real 404 means something other than "expired or never started" the page will say the wrong thing.
+
+---
+
 ## 2026-12-03 02:28 — core/202 a-runs-signed-record-names-the-container-statement
 
 **Decided:** nothing suite-wide. Decision 166 (`embarch-core/decisions/signing.md`) is the worker's own, citing 110 and 165; 110, already 2,615 B over its per-decision limit, was left untouched as the dispatch note asked. **This unit:** every run record now seals `observed.statement` (`{seq, agent_in_container, date}` of the latest statement entry when the run began, or `null`) and `observed.changed_during_run` (seqs of statement entries made between the run's start and its seal, `[]` when none). `RunLog::statement_note()` takes the note at the start; `SealJob` gains `statement`, taken at all three production sites (`study.rs`, both in `host_study.rs`); the remaining `statement: None` sites are test helpers, which I checked before merging since the predicate is a record format. A record sealed before this change has no field and still verifies; the subject list is unchanged and there is no schema bump. `interfaces/signing.md` has the two field rows, `spec/signing.md` names 166. This unblocks EMB-454 in Fleet Ready once EMB-452 reads Done.
