@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 00:57 — umbrella/132 doctor-check-19-tails-cores-log
+
+**Decided:** nothing suite-wide, no new numbered decision. **This unit:** `embarch doctor` emits check 19: `check_log_tail` reads `GET /logs/recent?tail=10` through `authed_get` with the token check 4 resolved (not `CoreClient::logs_recent`, which needs a `CoreConfig` `doctor.rs` never builds; same route, same token), flattens each line with `one_line` per decision 43 and joins them with ` | ` in `detail`. It never fails the run: a skip, an unusable answer or a non-200 is a warn, an empty log a pass, and a skip names whether check 3 or check 4 did not pass. `JSON_SCHEMA_VERSION` stays 1, since a 19th element of `checks` changes no field (the reviewer read `reporting.md`'s bump rule the same way). `interfaces/doctor-chain.md` and `spec.md` now describe nineteen built checks; `open.md` (in reserve) untouched. Feature row `features.d/umbrella-095-doctor-check-19-log-tail.md` assembled into `suite/features.md` in this fold.
+**Merged:** `agent/umbrella/132-doctor-check-19-tails-cores-log` (code `dcfb7553`, ff on `embarch-umbrella`; doc `4331ece9`, cherry-picked from `f965c10c`). Gate on the merge result, re-run by this leg: `cargo build`, `test` (447 passed, none failed), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none needing a board; check 19 has not run against a live Core serving `/logs/recent`, only its judge in unit tests (recorded in the task file and the feature row).
+**Budget:** PROCEED at leg start (5-hour 1%, weekly 14%, wave 6; normal caps); end of leg read below in the final report.
+**Least sure about:** an empty log line joined with ` | ` leaves a double space in `detail` (the reviewer's note, not filed); harmless, but the first live run is what shows whether ten lines joined on one line reads well.
+
+---
+
 ## 2026-12-03 00:56 — ui/137 struct-tap-chart-values-reach-the-feed-rate-limited
 
 **Decided:** nothing suite-wide, no new numbered decision. **This unit:** `live_study.rs` `ingest`'s `StructChartValue` arm now goes through `Series::take_feed_counts(1, Some(core_rx_utc_ms))`, the helper the `SampleBatch` arm already uses, so a struct tap adds at most one feed row per second of its own clock instead of one per value; every value still reaches the plot in its `samples` frame. The `struct_chart` row text changed from `stream: field = value` to a count (`stream: field, n value(s), total in all`); the reviewer found nothing in `assets/` or the browser tests that parsed the old text. `spec/capture-rendering.md` edited in place; no decision file touched.
