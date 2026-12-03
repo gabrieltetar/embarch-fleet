@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 15:03 — doc/104 studies-guide-analog-section-matches-what-is-built
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `suite/studies-guide.md` §5 says what is built and what was measured. The opening note: one session on an nRF52840 DK dev bench, 2487 blocks at 32 kHz, all verified, no gap (EMB-569, the only measured fact), before `embarch-dev-bench` decision 70, so its samples may be from P0.04 and nothing has run since the fix. Step 1: since decision 70 the backend samples P0.03 as AIN1, read from source and not run. Step 2: `dev-bench-link --control-vid/--control-pid/--control-serial/--control-interface` (api decision 131), and a native-USB control port needs no probe (core decision 169, its 0x1366 test assumed and unrun). Step 3: the Studies tab's analog tap row and session section (ui decision 106). The session: Core raises Start (person's token only) and Done (ends the capture early), the UI modal sends the run fields, `StudyStop` at Done and at the cap (core 127 and 128, ui 107), built and not run end to end. **In the fold, by me:** the five fragment edits applied verbatim (the reviewer checked each quoted passage against the guide); `embarch-dev-bench/open/analog.md`'s block-rate item now records that session's report and stays open (none since decision 70, no full 5-minute session shown), from the reviewer's note that the guide dropped block rate from its unmeasured list while linking that item; the changelog line rewritten to say what shipped rather than how it was folded, under the 200 B limit.
+**Merged:** `agent/doc/104-studies-guide-analog-section-matches-what-is-built` (no code repo; doc `ac613c95`, cherry-picked from `a29838d8`); the guide and open-list edits are in this fold commit. `check-docs.py` 12/12; ownership green on the doc branch. `suite/studies-guide.md` is 22,516 B.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none new; the guide restates existing ones (a session after decision 70 with samples from P0.03 and VDD against a multimeter, dev-bench's; core 169's native-USB bench run; a long wait on Start, core 127's).
+**Budget:** PROCEED at leg start (5-hour 40%, weekly 32%, wave 6).
+**Least sure about:** EMB-569's session is the only source for "2487 blocks, no gap", and nothing records its length or samples per block, so whether it says anything about a full 5-minute session is unknown; the open item says so.
+
+---
+
 ## 2026-12-03 15:01 — core/207 compact-core
 
 **Decided:** nothing suite-wide, no new numbered decision. **This unit:** `embarch-core/decisions/test-run-publish.md` went from 11,060 to 10,538 B, out of reserve; every cut is in decision 149, and 150 and 154 are untouched. 149's Measured block became one line pointing at the unit tests, the resumed-pair paragraph and the earlier-run-alone rationale are shorter, and every `Must not delete:` item survives (the refusal list, the companion entry, the earlier-run-alone `409`, 150's file routes). The worker's answer to the task's question: yes, the Measured block can shrink to a pointer. It did not read `spec.md`, so the compaction pass's human question is unanswered for `embarch-core`. **In the fold, by me, from the reviewer's note:** the worker's "all stated in the body" was overstated, and the one tested fact the body states nowhere, that the manifest verifies under a DSSE v1 check, is restored to the Measured line (it sits beside the surviving "Not run: a third-party DSSE verifier"); the other lost item, a publish before `report-data` refused, is 116's and 149 says it refuses as 116 does. The file is 10,587 B after that.
