@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 11:58 — ui/142 study-card-discards-captures-and-shows-the-discard
+
+**Decided:** nothing suite-wide, no new numbered decision. **This unit blocked on a split I got wrong:** EMB-635 asks the UI to call Core's `POST /study/{id}/discard` and `GET /study/{id}/log`, and I wrote it as a `ui` task without checking how the UI reaches Core. It goes through `embarch-core-client`, inside `embarch-api`, which has neither call and keeps `base_url` and `dispatch` `pub(crate)`, so the worker could not make either call from `embarch-ui` without a second HTTP client. It stopped in about a minute, changed no code, and filed EMB-664 (Fleet Ready, `api`): `CoreClient::discard_study` and `CoreClient::study_log` with stub-Core tests; EMB-605 (the agent-side discard verb) will want `discard_study` too. **In the fold, by me:** the task's `Unparks when:` names the `api` task to be split from EMB-664, and its state line says the miss was the split's. `embarch-core/open.md`'s "does not call the discard yet" stays, since it is still true.
+**Merged:** nothing in code. Doc `7517a382`, cherry-picked from `3ecf074d`, carries only the task file's `blocked` state. Ownership green on both branches (the code branch has no commits); `check-docs.py` 12/12.
+**Blocked:** `agent/ui/142-study-card-discards-captures-and-shows-the-discard` — needs `embarch-core-client` methods in `embarch-api` first; task left `blocked`, to be re-dispatched unchanged once the EMB-664 task lands. Both branches stay pushed; the fold keeps a blocked unit's branches.
+**Reviewer:** skipped (blocked unit, nothing landed to review).
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 27%, weekly 22%, wave 6); PROCEED at leg end (5-hour 36%, weekly 23%). Four units, the cap: three landed, one blocked. **End of leg:** Fleet Ready holds 19 issues, EMB-664 among them; **the next leg should split EMB-664 first as its `api` unit**, since it unblocks `ui/142`, and take EMB-662 after it or in a later `api` slot (I commented the reviewer's `core/206` note on EMB-662). `core/201` and the new `core/207` are open compactions, both due 2026-12-18. `study-designer/109` (hil-pdf.md) and `107` (spec.md) are parked.
+**Least sure about:** whether other Fleet Ready issues written as one sub-project's also need an `embarch-core-client` method first; a UI issue naming a Core route is the shape to check before splitting, and I did not check the rest of the queue for it.
+
+---
+
 ## 2026-12-03 11:56 — core/206 earlier-run-of-a-published-pair-publishes-alone
 
 **Decided:** nothing suite-wide, no new numbered decision; the worker amended 149 and chose **refusing** over renumbering, on the reason that renumbering would put two manifests over the same run's files. **This unit:** `pair_publisher` in `src/test_publish.rs` finds a companion `published` entry carrying `pair_run_id` for the run asked about, and `test_report_data`, which `report-data` and `publish` both go through, answers `409` naming the later run ("publish run-b again instead"). `revision_of` and its other readers (retention, discard, the verifier's segment read) are unchanged. A new test seals an interrupted run, resumes it, ends and publishes the pair, then gets the `409` on both routes for the earlier run, with no log entry added and no `r2` under its id, and the pair still republishes as revision 2. Decision 149 went into reserve (11,060 of 12,288 B), so the worker filed `tasks/core/207-compact-core.md` (`open`, `In flux: no`, due 2026-12-18); `core/201` (`interfaces/hardware.md`) is also open, so `core` now holds two dispatchable compaction tasks.
