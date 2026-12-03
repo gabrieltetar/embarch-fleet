@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 15:18 — promptu/027 open-says-what-step-4-has-built
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-promptu/open.md` no longer lists decision 30's weekly sheet as "decided, not built": `sheet.md` as a view of `sheet.json`, `week mark`, `week apply` and the `review` plugin skill are all on the `embarch-promptu` repo's `main` (`src/weekread.rs`, `src/weekapply.rs`, `plugin/skills/review/`). "Step 4 is half-built" is now "Step 4 is built; its forks and its real-data checks are open": every built `week` command, `draft`'s replay under `week_replay_cap_usd` (`promptu/020`), the sheet's five numbers with a control and the feel line (`promptu/021`), the review skill, all on invented data, a fake `claude` and scratch folders; forks W1 to W24. Every earlier Unmeasured item is kept, and two are added: the replay's cost, and that no record shows the review skill run in a real session. **Process finding from the `api/245` fold, recorded here because that entry was already committed:** `build_changelog.py --only` rolled October out of `history/api.md` into a new `history/archive/api-2026-10--2026-10.md`, `fold-commit.py` committed the shortened history file without it, and I committed the archive by hand as `58c9bf74`. Filed **EMB-670** (Backlog, `Scope: fleet`, the owner's): a fold should stage or refuse on a rolled archive. Until it is fixed, read the assembler's `rolled` line and add the archive to `--path`.
+**Merged:** `agent/promptu/027-open-says-what-step-4-has-built` (no code commit; doc `f0dadaba`, cherry-picked from `5e50227f`). `check-docs.py` 12/12 on the merge result; ownership green on the doc branch.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 47%, weekly 33%, wave 6).
+**Least sure about:** the reviewer did not find where `main.rs` routes each `week` subcommand, so "built" for each command rests on its `week*.rs` code existing and on the earlier units' own tests, not on a dispatch read.
+
+---
+
 ## 2026-12-03 15:16 — api/245 decision-162-says-what-a-test-run-record-carries
 
 **Decided:** nothing suite-wide, no new numbered decision; decision 162 amended in place. **This unit:** decision 162's Test-run sentence no longer carries `[Assumed]`: it says Core writes no `observed.statement` into a Test run's record today, citing `embarch-core`'s `src/test_run_record.rs` (its `observed` holds `core`, `mode`, `release` and `call_log` only) and core decision 170, so `verify` always takes the absent-key path for a Test run and keeps today's shape and label, and the present-key path is reachable only once Core writes the key. No code change: `verify`'s Test-run path is right for an absent key, so the task's stop rule did not fire. No reversals fragment: the worker judged 162's mark an honest assumption rather than a false claim, and I agree; it was marked as unread, not stated as fact.
