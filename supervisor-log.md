@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 00:56 — ui/137 struct-tap-chart-values-reach-the-feed-rate-limited
+
+**Decided:** nothing suite-wide, no new numbered decision. **This unit:** `live_study.rs` `ingest`'s `StructChartValue` arm now goes through `Series::take_feed_counts(1, Some(core_rx_utc_ms))`, the helper the `SampleBatch` arm already uses, so a struct tap adds at most one feed row per second of its own clock instead of one per value; every value still reaches the plot in its `samples` frame. The `struct_chart` row text changed from `stream: field = value` to a count (`stream: field, n value(s), total in all`); the reviewer found nothing in `assets/` or the browser tests that parsed the old text. `spec/capture-rendering.md` edited in place; no decision file touched.
+**Merged:** `agent/ui/137-struct-tap-chart-values-reach-the-feed-rate-limited` (code `f4d82bd4`, ff on `embarch-ui`; doc `5bee14cc`, cherry-picked from `d2a77e82`). Gate on the merge result, re-run by this leg: `cargo build`, `test` (376 passed, none failed), `clippy --all-targets -D warnings` green; `check-docs.py` 12/12; ownership green on both branches; client names clean.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none for the gate; the flood itself was a 100 Hz notify rate on a live struct tap, which only the unit test reproduces.
+**Budget:** PROCEED at leg start (5-hour 1%, weekly 14%, wave 6; normal caps).
+**Least sure about:** series are keyed by stream name, so a struct tap with several chart fields shares one feed row per second labelled with the first field; that matches how `Series` already behaves, but a reader of the feed sees one field's name for all of them.
+
+---
+
 ## 2026-12-03 00:55 — core/199 a-session-waiting-for-start-is-listed
 
 **Decided:** nothing suite-wide, no new numbered decision; decision 127 cited, not amended. **This unit:** `GET /studies` listed only results directories, and a session study writes its directory after its Start is answered, so while it waited nothing listed it even though `GET /study/{id}` read `running`. `studies_handler` (`src/study.rs`) now prepends a `running`/`pending` row for each registry job with no directory yet, carrying no steps, taps or times and a `note` saying why; `StudySummaryResponse` already had every such field optional, so no wire type changed. `interfaces/studies.md`'s `GET /studies` row edited in place. No UI change: `embarch-ui`'s `watch_running` follows any `pending` or `running` row, which the reviewer confirmed against `embarch-ui` decision 69.
