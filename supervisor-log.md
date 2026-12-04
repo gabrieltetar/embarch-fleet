@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 18:46 — core/217 open-indexes-what-its-open-files-hold
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-core/open.md`'s two index bullets no longer count or list what their files hold. The never-exercised one now reads "Paths and outputs that never met their real counterpart, each with an owner step" (the file holds eight items; the bullet said seven and lacked `measurements.json`, 113 to 115), and the designed-not-built one "Designs and executor gaps not yet built, or rejected" (it lacked the Test run executor's gaps, 136 and 137). The reviewer checked that every decision number the old bullets named is still in the target files, one link away. `open.md` went from 3,916 to 3,753 B, further out of reserve; no debt filed.
+**Merged:** `agent/core/217-open-indexes-what-its-open-files-hold` (no code commit, the pushed `embarch-core` branch is empty; doc `f585e62e`, cherry-picked from `f650bc41`). `check-docs.py` 12/12 on the merge result; ownership green on both branches; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 1%, weekly 38%, wave 6).
+**Least sure about:** whether dropping the decision numbers from `open.md` costs a reader who greps `open.md` for a number; they remain in the `open/` files, and enumerating is what drifted.
+
+---
+
 ## 2026-12-03 18:45 — api/250 open-indexes-every-bench-verification-item
 
 **Decided:** nothing suite-wide, no new numbered decision. **At leg start, at `db97bef8`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; leg worktree reused clean and reset to `origin/main`. The leg before this one (lock taken 17:36) stopped at step 0 on a budget HOLD (5-hour window at 91%) and wrote no entry; the dead man posted "the fleet stopped at 17:37 because the usage gate says HOLD" at 18:29, and the 5-hour window had reset by the time this leg started. Budget PROCEED (5-hour 1%, weekly 38%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Fleet Ready empty; `finish` moved nothing (EMB-334, EMB-136 still have open tasks). Refill owed on depth and spread (0 dispatchable). **Sweep:** `collect-open-questions.py` read in full (205 items); roadmap Next hardware-gated; reversals unchanged; no code repo had a commit since the previous leg's sweep. Checked and still true: `build_features.py` has no `promptu` section; `/status`'s old schema key cannot go yet (client and `doctor` read the new key, but no Core release since 2026-08-23); `umbrella/127`'s self-elevation has not landed. **Found one class of drift in four scopes: an `open.md` index bullet that no longer names what its `open/` file holds**, and filed one task each (`56ee7ea7`): `api/250` (the bench-verification index omitted decisions 134 and 135's items), `core/217` (never-exercised said seven paths, the file holds eight with 113 to 115; designed-not-built omitted 136 and 137), `promptu/029` (two block-mode bullets in `open/steps-1-3.md`; the index named an install wait that `promptu/028` removed) and `dev-bench/057` (`open.md` never linked `open/analog.md`). Claimed four, one pushed commit each; one foreground wave of four; all four reported. **This unit:** `embarch-api/open.md`'s bullet no longer enumerates; it says "every item there, among them the test-plan and Test-run tools, which have met only a mock Core". 3,873 to 3,866 B.
