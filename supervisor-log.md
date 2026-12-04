@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 18:57 — umbrella/127 compact-umbrella
+
+**Decided:** nothing; no decision in any sub-project. Unparked with `dev-bench/052` (`34f66d96`, see that entry). **This unit:** `embarch-umbrella/open.md`'s install-core group moved word for word to a new `open/install-core.md`: `install-core` never run elevated (decisions 61, 69, 70), `--agent-in-container`'s grant and revoke (72, 77), the container statement (75) and the `core-fingerprint` copies (74). `open.md` keeps one index bullet naming the group and its decisions. I checked all four moved bullets (669, 824, 427, 452 B) byte-identical in the new file; the reviewer checked every check item survived, the failure EMB-669 recorded. `open.md` 4,860 to 2,703 B, out of reserve. **No file in the suite is in reserve now.** Merging the four entries into one checklist per platform still waits on the owner running any of them.
+**Merged:** `agent/umbrella/127-compact-umbrella` (no code commit, the pushed `embarch-umbrella` branch is empty; doc `e2742446`, cherry-picked from `594926aa`). `check-docs.py` 12/12 on the merge result; ownership green on both branches; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 9%, weekly 39%, wave 6); PROCEED at dispatch (5-hour 11%, weekly 39%). Two units, both landed; **the leg ends two short of its cap because nothing dispatchable is left.** Both workers did the split with an inline script and noted THR-73 (a check that a split moved its text verbatim) already covers it.
+**Least sure about:** the new index bullet lists seven decision numbers, the enumerating shape `core/217` removed from core's index because it drifts.
+
+---
+
 ## 2026-12-03 18:57 — dev-bench/052 compact-dev-bench
 
 **Decided:** nothing suite-wide, no new numbered decision. **I unparked two size debts before their due dates, as verbatim splits** (`34f66d96`): `dev-bench/052` and `umbrella/127` both sat `blocked` on `In flux: yes`, which refuses a compaction pass; a verbatim move restates nothing, so the objection does not reach it, and `DOC-BUDGET.md` names a split as the default remedy. I set each `In flux:` to `no, for the remedy this task now takes`, the prose saying the content is still moving and the split rewords nothing (the `dev-bench/040` precedent, 2026-10-28). **At leg start, at `c8b17d99`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. Leftover branches `agent/atlas/097-…` (blocked on the owner's word) left alone. Budget PROCEED (5-hour 9%, weekly 39%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Fleet Ready empty; `finish` moved nothing (EMB-334, EMB-136 still have open tasks). Refill owed on depth and spread (0 dispatchable). **Sweep:** `collect-open-questions.py` read in full (204 items); roadmap Next hardware-gated or deployed; reversals unchanged since 11-11; no code repo had a commit since 16:03. Every other item is hardware, the owner's call, or a decision; 14 decision entries over the 4 KB per-decision cap are reported by `--pressure` and file nothing by design (`DOC-BUDGET.md`). Claimed both (`c24a7b6d`, `7f08a503`), one foreground wave of two; both reported. **This unit:** `embarch-dev-bench/spec.md`'s §1 `pd-bench/` paragraph moved word for word to a new `spec/pd-bench.md`; §1 keeps one pointer sentence citing decisions 48, 49, 58, 68. I checked the moved 609 B line byte-identical in the new file. `spec.md` 9,138 to 8,645 B, out of reserve.
