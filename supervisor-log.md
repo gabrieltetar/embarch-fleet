@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-04 15:54 — ui/147 decision-101-names-the-wsl-keep-alive-task
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-ui` decision 101 (`decisions/launcher.md`) now says lingering keeps the user manager up only while something holds the WSL instance, and that on WSL the `EmbArch WSL keep-alive` logon task `embarch setup` registers is what holds it, citing `embarch-umbrella` decision 78. `spec.md`'s service paragraph gains "(WSL: keep-alive task, umbrella 78)"; the worker's longer wording pushed `spec.md` into the size reserve, so it kept the short form (about 1,230 B left). With `desk/050` landed this closes EMB-603's two doc tasks. Docs only.
+**Merged:** `agent/ui/147-decision-101-names-the-wsl-keep-alive-task` (no code commit, the pushed `embarch-ui` branch is empty at `765c72c`; doc `51eea210`, rebased in its unit worktree onto the `desk/050` fold, then ff). `check-docs.py` 12/12 on the merge result; ownership green on both branches; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at dispatch (5-hour 37%, weekly 50%, wave 6).
+**Least sure about:** the spec's one-line parenthetical is terse enough that a reader may need decision 101 to understand it; that is the size reserve's trade, not a defect.
+
+---
+
 ## 2026-12-04 15:53 — desk/050 decision-27-names-the-wsl-keep-alive-task
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-desk` decision 27 (`decisions/service.md`) now says that under WSL the instance stops once no Windows process holds a `wsl.exe` session, that lingering cannot prevent it (measured 2026-12-01), and that the `EmbArch WSL keep-alive` logon task `embarch setup` registers is what keeps the desk's user service up, citing `embarch-umbrella` decision 78. `access-point#56` (15 B over its per-decision limit) not touched. Docs only.
