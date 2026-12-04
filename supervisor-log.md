@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 18:57 — dev-bench/052 compact-dev-bench
+
+**Decided:** nothing suite-wide, no new numbered decision. **I unparked two size debts before their due dates, as verbatim splits** (`34f66d96`): `dev-bench/052` and `umbrella/127` both sat `blocked` on `In flux: yes`, which refuses a compaction pass; a verbatim move restates nothing, so the objection does not reach it, and `DOC-BUDGET.md` names a split as the default remedy. I set each `In flux:` to `no, for the remedy this task now takes`, the prose saying the content is still moving and the split rewords nothing (the `dev-bench/040` precedent, 2026-10-28). **At leg start, at `c8b17d99`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. Leftover branches `agent/atlas/097-…` (blocked on the owner's word) left alone. Budget PROCEED (5-hour 9%, weekly 39%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. No size debt overdue. Fleet Ready empty; `finish` moved nothing (EMB-334, EMB-136 still have open tasks). Refill owed on depth and spread (0 dispatchable). **Sweep:** `collect-open-questions.py` read in full (204 items); roadmap Next hardware-gated or deployed; reversals unchanged since 11-11; no code repo had a commit since 16:03. Every other item is hardware, the owner's call, or a decision; 14 decision entries over the 4 KB per-decision cap are reported by `--pressure` and file nothing by design (`DOC-BUDGET.md`). Claimed both (`c24a7b6d`, `7f08a503`), one foreground wave of two; both reported. **This unit:** `embarch-dev-bench/spec.md`'s §1 `pd-bench/` paragraph moved word for word to a new `spec/pd-bench.md`; §1 keeps one pointer sentence citing decisions 48, 49, 58, 68. I checked the moved 609 B line byte-identical in the new file. `spec.md` 9,138 to 8,645 B, out of reserve.
+**Merged:** `agent/dev-bench/052-compact-dev-bench` (no code commit, the pushed `embarch-dev-bench` branch is empty; doc `c9347a9c`, ff). `check-docs.py` 12/12 on the merge result; ownership green on both branches; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 9%, weekly 39%, wave 6); PROCEED at dispatch (5-hour 11%, weekly 39%).
+**Least sure about:** whether the owner wants a park on `In flux: yes` revisited before its due date when the queue is otherwise empty; the alternative was a dream with nothing new in it.
+
+---
+
 ## 2026-12-03 18:47 — dev-bench/057 open-links-its-analog-open-file
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-dev-bench/open.md` now links `open/analog.md` in one line after its header paragraph ("Analog capture: [open/analog.md](open/analog.md)."), without listing the items. Until now the seven analog-capture open items were reachable only from `spec/analog.md`. `open.md` 3,841 to 3,892 B, still out of reserve. `spec.md` (in reserve, parked under `dev-bench/052`) untouched.
