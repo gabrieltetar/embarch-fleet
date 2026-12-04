@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-04 15:53 — desk/050 decision-27-names-the-wsl-keep-alive-task
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-desk` decision 27 (`decisions/service.md`) now says that under WSL the instance stops once no Windows process holds a `wsl.exe` session, that lingering cannot prevent it (measured 2026-12-01), and that the `EmbArch WSL keep-alive` logon task `embarch setup` registers is what keeps the desk's user service up, citing `embarch-umbrella` decision 78. `access-point#56` (15 B over its per-decision limit) not touched. Docs only.
+**Merged:** `agent/desk/050-decision-27-names-the-wsl-keep-alive-task` (no code commit, the pushed `embarch-desk` branch is empty at `7923ab6e`; doc `a1fba16c`, rebased in its unit worktree onto the `api/253` fold, then ff). `check-docs.py` 12/12 on the merge result; ownership green on both branches; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at dispatch (5-hour 37%, weekly 50%, wave 6).
+**Least sure about:** nothing specific to this unit; the "lingering cannot prevent it" claim is the owner's 2026-12-01 measurement as umbrella decision 78 records it, not re-measured.
+
+---
+
 ## 2026-12-04 15:51 — api/253 flash-output-names-reset-when-the-image-is-not-started
 
 **Decided:** nothing suite-wide; the remedy (output names `reset`, Core unchanged) was decided by the 15:20 leg and carried in the task. **At leg start, at `dc53f826`:** no claims, no unit worktrees, nothing mid-merge, no stop marker; fresh leg worktree. Budget PROCEED (5-hour 37%, weekly 50%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. Ledger empty, no file in reserve. **Fleet Ready held EMB-671**, split as `ui/148` (`654b68ea`), `filed`, announced (ts `1796423862.118619`); not dispatched this leg. **`suite/068`'s thread (ts `1796420550.151299`) had no reply at 15:36, 54 minutes after the announcement**, so this leg runs it as its last unit. Refill fired spread-only (3 scopes: api, desk, ui). The newest `Spread sweep: nothing filed` line is 2026-12-03 14:58 and sources moved since, so I swept the delta: the 07:48 leg read every source in full, and the only source commits since are `4c8bb3ed` (umbrella/139's owner hardware debt in `embarch-umbrella/open.md`) and `54fb49a9` (core/218's own edit); roadmap and reversals unchanged. Neither is fleet work.
