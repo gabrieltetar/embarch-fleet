@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 18:46 — promptu/029 steps-1-3-states-block-mode-once
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-promptu/open/steps-1-3.md` has one block-mode bullet where it had two: warn mode since 2026-10-29 after three review rounds, switching to block the owner's call after relabelling (decision 6), and the three projects outside the relabelling with their 41 errors `[measured 2026-10-29 on copies]`. The reviewer checked every fact from both bullets survives. `open.md`'s index bullet now names what the file holds: it drops "install waits" (gone since `promptu/028`) and adds step 3 not yet run and the untested "where a memory is used". Still open and the owner's: block mode, F5 to F10, P12, P15, the rewrite model.
+**Merged:** `agent/promptu/029-steps-1-3-states-block-mode-once` (no code commit, the pushed `embarch-promptu` branch is empty; doc `1a97fe23`, cherry-picked from `2e4bb016`). `check-docs.py` 12/12 on the merge result; ownership green on both branches; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 1%, weekly 38%, wave 6).
+**Least sure about:** the index still enumerates, unlike the other three units' fixes, so it will drift again the next time `open/steps-1-3.md` gains or loses an item.
+
+---
+
 ## 2026-12-03 18:46 — core/217 open-indexes-what-its-open-files-hold
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-core/open.md`'s two index bullets no longer count or list what their files hold. The never-exercised one now reads "Paths and outputs that never met their real counterpart, each with an owner step" (the file holds eight items; the bullet said seven and lacked `measurements.json`, 113 to 115), and the designed-not-built one "Designs and executor gaps not yet built, or rejected" (it lacked the Test run executor's gaps, 136 and 137). The reviewer checked that every decision number the old bullets named is still in the target files, one link away. `open.md` went from 3,916 to 3,753 B, further out of reserve; no debt filed.
