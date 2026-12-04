@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-04 07:48 — core/218 open-schema-key-item-names-the-one-condition-left
+
+**Decided:** nothing; no decision in any sub-project. **At leg start, at `6c7efb7b`:** no claims, no unit worktrees, nothing mid-merge, no stop marker, no reply to the 2026-12-03 dream (ts `1796349511.082899`); fresh leg worktree. Budget PROCEED (5-hour 16%, weekly 44%, wave 6; normal caps). Bench: `fleet-hardware.py --refresh` found neither `dev-bench` nor `dut` attached, so `api/059` and `dev-bench/038` stay `open`. Ledger empty, no file in reserve. Fleet Ready empty; `finish` moved nothing (EMB-334, EMB-136 still have open tasks). Refill owed on depth (0 dispatchable). **Sweep:** `collect-open-questions.py` read in full (204 items), roadmap Now/Next, the reversals index, looking for a class the 07:28 leg's sweep did not: an open item whose own trigger has partly fired. Found one and filed it (`7cbee7f2`): `embarch-core/open.md`'s old `/status` schema-key bullet listed three conditions, two of which already hold. Checked and not filed: `embarch-promptu/open.md`'s missing feature section is EMB-292 (Todo, the owner's, `scripts/`); its step-5 bullet's four choices are EMB-618 (Backlog); `embarch-topology/open.md`'s last bullet is a known limitation, which `DOC-COMPACTION.md` §2 says `open.md` holds; `suite/roadmap.md`'s rustfmt line still points at protocol §10, which moved to `gate.md` (one hop, left). **The 07:34 entry's least-sure item is settled:** the four `HelloAck.firmware_version` comments in `embarch-umbrella` are true, because the wire field in `embarch-study-designer/src/protocol.rs` is still named `firmware_version`; only Core's JSON key was renamed. **This unit:** the bullet now says the old key goes once a released Core serves `host_type_schema_version` (newest tag `v0.1.4`, 2026-08-23, predates decision 162), and that `embarch-core-client`'s `status()` and `embarch doctor` already read the new key with a fallback. Claimed `df0bb0bb`, one foreground worker.
+**Merged:** `agent/core/218-open-schema-key-item-names-the-one-condition-left` (no code commit, the pushed `embarch-core` branch is empty at `3b0d7139`; doc `54fb49a9`, ff). `check-docs.py` 12/12 on the merge result; ownership green on both branches; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start and dispatch (5-hour 16%, weekly 44%, wave 6).
+**Least sure about:** the worker ran `git add -A` in its doc worktree; its tree held only its three files and the diff confirms that, but it is the habit the fold rules warn against.
+
+---
+
 ## 2026-12-04 07:34 — umbrella/138 check-13-messages-name-dev-bench-version
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `doctor` check 13's four verdicts built from the bench's reported build (pass, dirty checkout, stale, unresolvable) now say `dev_bench_version`, the key the check reads, where they said `firmware_version`. The rename Warn is unchanged and still names both keys. Function, check name and number unchanged. One new test drives all four verdicts and fails if any names `firmware_version`; no existing test needed an edit. The worker reworded two existing doc comments that named `firmware_version` as the key read rather than deleting them; the reviewer found nothing that parses these strings and judged the comments not worth a finding. Filed from `umbrella/137`'s worker report (`7d6e7ed7`), claimed `467f1f70`, one foreground worker.
