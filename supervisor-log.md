@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-03 18:47 — dev-bench/057 open-links-its-analog-open-file
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-dev-bench/open.md` now links `open/analog.md` in one line after its header paragraph ("Analog capture: [open/analog.md](open/analog.md)."), without listing the items. Until now the seven analog-capture open items were reachable only from `spec/analog.md`. `open.md` 3,841 to 3,892 B, still out of reserve. `spec.md` (in reserve, parked under `dev-bench/052`) untouched.
+**Merged:** `agent/dev-bench/057-open-links-its-analog-open-file` (no code commit, the pushed `embarch-dev-bench` branch is empty; doc `e79b2f1f`, cherry-picked from `b4e633a5`). `check-docs.py` 12/12 on the merge result; ownership green on both branches; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at leg start (5-hour 1%, weekly 38%, wave 6); PROCEED at leg end (5-hour 5%, weekly 39%). Four units, the cap, all landed. **End of leg:** Fleet Ready empty all leg. **Nothing dispatchable is left**; the next leg's refill is owed on depth. Since this leg's full sweep the sources moved only by its own four index fixes, none adding an open item, so expect the sweep to find nothing and the leg to dream (`--dream-check` first; no dream posted today). **Dream candidates, each already written down:** `embarch-study-designer/open.md`'s "No consumer builds this crate `no_std` any more ... whether to keep paying for that shape" (a decision, one unit, no hardware); `embarch-desk/open.md`'s "No draft has been sent and no tile has reached Harvest [measured 2026-10-22]", stale after six weeks but only the owner's desk can re-measure it; `embarch-promptu/open.md`'s "Step 5's plan has four choices no filed issue records" (L1, L18, L19, L21), which a `--from decision` issue would put in the owner's lane. Still in reserve and parked: `embarch-umbrella/open.md` (`umbrella/127`, due 12-18; self-elevation has not landed), `embarch-dev-bench/spec.md` (`dev-bench/052`, due **12-10**; read its park against the split-first rule when it falls due). Bench `api/059`, `dev-bench/038` stay `open` (neither role attached). `status.d/os-roadmap-embarch-os.md` (the owner's) is still unfolded. **Process note:** three of four workers committed with `git add -A` against the stage-by-path rule; every diff held only its intended files, so nothing was swept.
+**Least sure about:** whether these four index fixes clear the bar of work worth a unit or are housekeeping the sweep should have batched; each corrected an `open.md` that misled its reader, and the alternative was a dream.
+
+---
+
 ## 2026-12-03 18:46 — promptu/029 steps-1-3-states-block-mode-once
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-promptu/open/steps-1-3.md` has one block-mode bullet where it had two: warn mode since 2026-10-29 after three review rounds, switching to block the owner's call after relabelling (decision 6), and the three projects outside the relabelling with their 41 errors `[measured 2026-10-29 on copies]`. The reviewer checked every fact from both bullets survives. `open.md`'s index bullet now names what the file holds: it drops "install waits" (gone since `promptu/028`) and adds step 3 not yet run and the untested "where a memory is used". Still open and the owner's: block mode, F5 to F10, P12, P15, the rewrite model.
