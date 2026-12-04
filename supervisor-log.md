@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-04 07:30 — umbrella/137 check-13-debt-names-the-key-doctor-reads
+
+**Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-umbrella/open.md`'s check 13 hardware debt now names `dev_bench_version`, the key check 13 has read since `47feb0f` (2026-11-10), and splits the run: the unconfigured fail needs no key, so it runs against today's Core; the `unresolvable` half waits on `embarch-core` decision 108 reaching the installed Core, which today sends no `dev_bench_version` and gets check 13's rename Warn. Decision 47's body (`decisions/dev-bench-firmware.md`) says `dev_bench_version` where it said `firmware_version`; decision 19 in the same file already records the rename. `interfaces/doctor-chain.md` row 13 was already right; `spec.md` never names the key. The reviewer confirmed in `check_firmware_version` that the not-configured return comes before the key is read. **Follow-on filed:** the worker found check 13's own messages still say "firmware_version '…'" for the value read from `dev_bench_version` (pass, dirty, stale and unresolvable), a code change it rightly left alone; filed as `umbrella/138`.
+**Merged:** `agent/umbrella/137-check-13-debt-names-the-key-doctor-reads` (no code commit, the pushed `embarch-umbrella` branch is empty; doc `4252608e`, cherry-picked from `318ac336`). `check-docs.py` 12/12 on the merge result; ownership green on both branches; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** unchanged and still owed: one `doctor` run on the primary bench for check 13, its `unresolvable` half only after Core decision 108 is deployed.
+**Budget:** PROCEED at dispatch (5-hour 11%, weekly 43%, wave 6).
+**Least sure about:** rewording decision 47 in place loses that it was written under the old key name; the reviewer judged that acceptable because decision 19 records the rename beside it. **Process note:** I landed all three doc branches before folding the first, so `api/251`'s fold push carried `110`'s and `137`'s merges to `main` minutes ahead of their folds; a kill in that window would have left two landed units unlogged. Fold each before landing the next.
+
+---
+
 ## 2026-12-04 07:29 — study-designer/110 open-cites-the-bench-picks-dev-bench-records
 
 **Decided:** nothing; no decision in any sub-project. **This unit:** `embarch-study-designer/open.md`'s first bullet no longer says "No decision records this pick". It now reads "Power hardware and DUT connector": the radio is the nRF54L15 DK (dev-bench decisions 4, 10, 43), the PPK2 is provisional (24), and the rest is in dev-bench's `open.md`. Decision 26, the ESP32-C5 interim, is left uncited because 43 supersedes it. The worker chose a short bullet over a bare pointer because it still says which picks are settled. "Form factor" no longer appears in either scope's open list; the reviewer judged that a small loss, not a contradiction, since decision 24 makes the PPK2 an external USB instrument. 3,857 to 3,917 B, 3 B under the reserve line; no debt filed.
