@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-04 17:24 — umbrella/141 ci-runs-the-tests-and-clippy
+
+**Decided:** not to land it. The worker added `Test` (`cargo test --locked`) and `Clippy` (`cargo clippy --all-targets -- -D warnings`) steps to `build-check.yml`'s Linux x86_64 leg only; both pass locally (507 tests). Its branch run (https://github.com/gabrieltetar/embarch-umbrella/actions/runs/47452460819) is red on the tree: `setup::tests::token_path_translates_for_a_windows_core_seen_from_wsl2` reads the real Windows host's `%ProgramData%` through `embarch_topology::machine_data_dir`, which a Linux runner lacks (506 passed, 1 failed), and Clippy was skipped behind it. The task's Done-when requires a green branch run, and landing would turn every `main` push red, so the task is `blocked` with `Unparks when: EMB-672 lands and a build-check run on the branch is green`; the worker filed EMB-672 (Fleet Ready, umbrella) for the test. **Filed by me:** EMB-674 (Backlog, the owner's): the `aarch64-apple-darwin` leg on `macos-14` ends `cancelled` on every `main` push (umbrella/138, 139, 140) and failed in one second on the branch with "configuration 'macos-14-arm64-us-default' is not supported", so this repo's Build check never completes green; cause unknown, so not a fleet task.
+**Merged:** nothing. Kept: `agent/umbrella/141-ci-runs-the-tests-and-clippy` pushed in `embarch-umbrella` (`d39ed86`) and `embarch-doc` (`d7c1f81c`, with the `status.d/umbrella-ci-tests.md` and `changelog.d` fragments, unfolded and not on `main`); the task file's Blocked section says how to resume. Worktrees removed. Only the task file's `blocked` state lands, in this fold.
+**Blocked:** `agent/umbrella/141-ci-runs-the-tests-and-clippy` — CI red on a host-dependent test (EMB-672); task `blocked`, branches kept for the resume.
+**Reviewer:** skipped (nothing merged; the unit is blocked).
+**Hardware debts:** none.
+**Budget:** PROCEED at dispatch (5-hour 66%, weekly 53%, wave 6).
+**Least sure about:** whether the right call was to land the workflow red, since the task also says a tree red is "reported, not papered over"; I read its Done-when (a green branch run) as the bar, and a red `main` on every umbrella push as the larger cost.
+
+---
+
 ## 2026-12-04 17:22 — ui/149 open-md-records-that-setup-installs-the-service
 
 **Decided:** nothing; the call is the owner's (EMB-632, option 1), built by `umbrella/140`. **This unit:** `embarch-ui/open.md` loses "nothing installs `embarch-ui.service` but a hand-run install" and the release-archive question; one bullet replaces both, stating the settled fact (the archive stays at three binaries, so setup installs the UI's service only where the binary is already found, `embarch-umbrella` decision 14, never run on a real machine) and keeping the first-non-owner walk of the studies guide as its trigger. Decision 101 (`decisions/launcher.md`, 73 B of per-decision headroom before the edit, trimmed to fit) and `spec.md`'s service paragraph now say `embarch setup` runs `service install` when it finds the binary, and 101 names `setup --uninstall`. The worker's edit pushed `spec.md` into reserve (9,077 of 10,240 B) and it filed `tasks/ui/152` (due 2026-12-18, `In flux: no`); `ui` now holds two compaction debts, `151` and `152`. Docs only.
