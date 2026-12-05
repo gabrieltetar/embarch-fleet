@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-04 17:01 — promptu/030 step-5-plan-choices-1-18-19-21-are-withdrawn
+
+**Decided:** nothing; the withdrawal is the owner's (EMB-618, option 2). **This unit:** `embarch-promptu/docs/forks.md` drops the four placeholder forks L1, L18, L19 and L21 for one line in the step 5 intro saying they were withdrawn on 2026-12-04 and nothing is built on them; its step list reads L2–L17, L20, L22. `embarch-promptu/open.md` loses the step 5 bullet; `spec.md` and `spec/status.md` now cite L2–L17, L20 and L22 (18 choices). Docs only in both repos. **Carried at the fold:** the reviewer found `docs/contract.md` still cites "forks L1–L22" three times; not a contradiction, so I added it to `tasks/promptu/031`, which edits the same file set next.
+**Merged:** `agent/promptu/030-step-5-plan-choices-1-18-19-21-are-withdrawn` (code `6de0dc3`, ff to `embarch-promptu` main, the owner's checkout fast-forwarded; doc `156f6164`, rebased in its unit worktree onto the `ui/148` fold, then ff). On the code tip: `cargo build`, `cargo test`, `cargo clippy --all-targets -- -D warnings` green; `check-docs.py` 12/12 on the merge result; ownership green on both branches; client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at dispatch (5-hour 55%, weekly 52%, wave 6).
+**Least sure about:** nothing specific; the worker's spec edits went one step past the task's two files, and they are what keeps `embarch-promptu/` from citing the withdrawn forks as open.
+
+---
+
 ## 2026-12-04 16:59 — ui/148 live-study-re-reads-when-a-snapshot-arrives-finished
 
 **Decided:** nothing suite-wide; the worker's `embarch-ui` decision 117 (`decisions/live-study.md`). **This unit:** when `lsOpenStudy`'s record read sees the job running, it sets `lsRecordReadMidRun`; `lsApplySnapshot` then calls `lsOnFinished` for a snapshot carrying `finished: true`, so a run that ended between the record read and the attach gets the post-run re-read a `status` frame already gave. `tests/browser/drive_snapshot_finished.py` delays the browser's own `EventSource` until the stub's run has ended and counts record reads: 2 with the fix, 1 without. **Corrected at the fold:** the reviewer found decision 117 claimed a finished `status` frame after the snapshot does not read again; the `status` path calls `lsOnFinished` ungated, so it does, idempotently under decisions 60 and 33. I rewrote that clause to say so (shorter, the file is in reserve). The worker spent the reserve on `decisions/live-study.md` (326 B left) and filed `tasks/ui/151` (due 2026-12-18, `In flux: no`, the worker's read).
