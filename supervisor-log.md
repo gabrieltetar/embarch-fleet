@@ -97,6 +97,18 @@ unit under **Merged** and **Blocked**:
 
 ---
 
+## 2026-12-04 17:22 — ui/149 open-md-records-that-setup-installs-the-service
+
+**Decided:** nothing; the call is the owner's (EMB-632, option 1), built by `umbrella/140`. **This unit:** `embarch-ui/open.md` loses "nothing installs `embarch-ui.service` but a hand-run install" and the release-archive question; one bullet replaces both, stating the settled fact (the archive stays at three binaries, so setup installs the UI's service only where the binary is already found, `embarch-umbrella` decision 14, never run on a real machine) and keeping the first-non-owner walk of the studies guide as its trigger. Decision 101 (`decisions/launcher.md`, 73 B of per-decision headroom before the edit, trimmed to fit) and `spec.md`'s service paragraph now say `embarch setup` runs `service install` when it finds the binary, and 101 names `setup --uninstall`. The worker's edit pushed `spec.md` into reserve (9,077 of 10,240 B) and it filed `tasks/ui/152` (due 2026-12-18, `In flux: no`); `ui` now holds two compaction debts, `151` and `152`. Docs only.
+**Merged:** `agent/ui/149-open-md-records-that-setup-installs-the-service` (no code commit, the pushed `embarch-ui` branch is empty at `3f432a9`; doc `53550d06`, rebased in its unit worktree onto the `promptu/031` fold, then ff). `check-docs.py` 12/12 on the merge result; ownership green on both branches (the worker could not run `--code-repo`; I did, 0 paths); client names clean on the code worktree.
+**Blocked:** nothing.
+**Reviewer:** no findings.
+**Hardware debts:** none.
+**Budget:** PROCEED at dispatch (5-hour 66%, weekly 53%, wave 6).
+**Least sure about:** the open.md bullet and the spec sentence omit decision 14's "not Linux" skip (the reviewer's note, an omission rather than a contradiction); left as is, since the service is a systemd user unit and the UI runs nowhere else today.
+
+---
+
 ## 2026-12-04 17:21 — promptu/031 forks-f6-to-f10-are-decided
 
 **Decided:** nothing suite-wide; the decisions are the owner's (EMB-629, option (a) for each). **This unit:** `embarch-promptu` decision 49 (`decisions/memory.md`) records F6 to F10 as decided on 2026-12-04, each as built (auto memory only; labels checked on every write; warnings to Claude only; one menu entry per `## ` section; 24-bit ids accepted). `docs/forks.md` heads F6 to F10 "decided: (a)" with a dated line each, the section is renamed "Decided on 2026-12-04 (F6–F10)", and the header says no step 1 fork is open. `open/steps-1-3.md` loses the "six forks wait" bullet (F5 with it), `open.md`'s index and `spec/status.md` follow. `docs/contract.md`'s three "forks L1–L22" cites now read L2–L17, L20 and L22 (the `promptu/030` reviewer's carry-over). **Corrected at the fold, on the reviewer's finding EMB-673:** the worker's edit stripped "— *provisional default.*" from 29 option lines in `docs/forks.md`, 24 of them in forks still open (W, S and P forks), against the file's own rule that an open fork's default is marked, and left broken sentences on the F5 to F10 lines. I restored the file from `6de0dc3` and reapplied only the decided headings and lines (supervisor commit `7ea575a`, 32 marks back); F6 to F10 keep their marks as F5 already did. EMB-673 closed to Done with that SHA.
