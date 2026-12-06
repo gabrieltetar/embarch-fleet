@@ -27,6 +27,11 @@ interview finds a design question anyway.
    `embarch-fable-designer` when there is a design question. Hand each the
    brief's path and its output file's path. Arm the monitor and the until-loop
    (§7).
+5a. **Critic, then red team**, for a design (§4 steps 5a–5b): spawn
+   `embarch-fable-critic`, answer any rework through the designer in its own
+   context, then spawn `embarch-fable-redteam` on the champion and have the
+   designer answer its blockers in an amendment. Owner questions from every
+   agent go to `questions.md`, never straight to the chat.
 6. **On a 429:** read the stopped agent's files first. If its output is
    complete, carry on. If not, wait in the background until the reset time the
    notification names, then resume it with SendMessage (§8).
