@@ -258,6 +258,10 @@ reserved = [
   # reads every reserved path in this list -- a doc a worker could edit is a doc
   # that could aim the pass, or blunt it.
   "SUITE-REVIEW-PASS.md",
+  # The method for a Fable pass (`/fable-scope`, `/fable-build`). Reserved for
+  # the suite review's reason: a rule the owner's own session runs under, and a
+  # pass that reads reserved paths while it scopes what to change.
+  "FABLE-PASS.md",
   # The shape of every Linear issue and comment, which `fleet-linear.py` enforces
   # on the fleet's own filings. Reserved for the reason the review pass is: a leg
   # that could edit it could loosen the check on what it files.
