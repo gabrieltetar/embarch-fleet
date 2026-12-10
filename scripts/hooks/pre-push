@@ -53,6 +53,7 @@ case "$repo_root/" in
 esac
 
 fail=0
+push_lines=$(cat)
 
 # --- BLOCKING: client names ------------------------------------------------
 # What the push SENDS, from git's stdin: every commit the remote lacks -- its
@@ -62,7 +63,7 @@ fail=0
 # so on `main` no message was ever read: five reached public history that way
 # (tasks/suite/050). The tree scan still runs, so an uncommitted edit counts.
 if [ -f "$fleet_scripts/check-client-names.py" ]; then
-  if ! out=$(python3 "$fleet_scripts/check-client-names.py" --repo "$repo_root" --pre-push "${1-}" 2>&1); then
+  if ! out=$(python3 "$fleet_scripts/check-client-names.py" --repo "$repo_root" --pre-push "${1-}" 2>&1 <<<"$push_lines"); then
     printf '%s\n' "$out"
     cat <<'MSG'
 
@@ -85,6 +86,53 @@ Fix it here, before the push:
      rewrite that commit before it leaves this clone. Removing it in a new
      commit does not help -- the push still sends the old one.
   4. Re-run the check, then push.
+
+MSG
+    fail=1
+  fi
+fi
+
+public_check="$fleet_root/.atlas-local/tools/check_public.py"
+if [ -f "$public_check" ]; then
+  zero=0000000000000000000000000000000000000000
+  scan=$(mktemp)
+  public_hits=""
+  while read -r _ local_sha _ remote_sha; do
+    case "${local_sha-}" in ""|"$zero") continue ;; esac
+    if [ "$remote_sha" = "$zero" ]; then
+      commits=$(git rev-list "$local_sha" --not --remotes)
+    else
+      commits=$(git rev-list "$remote_sha..$local_sha")
+    fi
+    for c in $commits; do
+      { git log -1 --format=%B "$c"; git show --format= --unified=0 --no-color "$c" | grep -E '^\+'; } > "$scan"
+      if ! res=$(python3 -I "$public_check" "$scan" 2>&1); then
+        entries=$(printf '%s\n' "$res" | grep -o 'denylist entry #[0-9]*' | sort -u | tr '\n' ' ')
+        public_hits+="  commit $(git rev-parse --short=12 "$c"): ${entries:-the check failed: $(printf '%s' "$res" | tail -1)}"$'\n'
+      fi
+    done
+  done <<<"$push_lines"
+  rm -f "$scan"
+  if [ -n "$public_hits" ]; then
+    printf '%s' "$public_hits"
+    cat <<'MSG'
+
+PUSH REFUSED: a commit this push sends adds a line, or carries a message, that
+matches the public denylist: a client's part numbers, net names or other
+internals, kept in .atlas-local/public-denylist outside every repo.
+
+Only added lines and commit messages are read, so a line that removes a match
+never blocks. The report names the commit and the entry NUMBER, never the text.
+
+Fix it here, before the push:
+  1. Find the line: save `git show <commit>` to a file and run
+     .atlas-local/tools/check_public.py on it; it prints the line, not the text.
+  2. Replace the value with an invented one, or move it to a file outside every
+     repo, then fold the fix into that commit (`git commit --fixup` and
+     `GIT_SEQUENCE_EDITOR=true git rebase --autosquash`). A later commit that
+     removes it does not help: the push still sends the old one.
+  3. An entry that is a public name and should not be on the list is removed
+     from .atlas-local/public-denylist by the owner, not by the pusher.
 
 MSG
     fail=1
